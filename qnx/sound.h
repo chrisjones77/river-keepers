@@ -31,6 +31,9 @@ static unsigned title_arrange(unsigned hz,int step)
 static void music_pause(void)
 {
  if(!qnx_audio_owner){audio_call(5,0,0);return;}
+#ifdef PLANT_ICON2
+ pump_stop();
+#endif
  nosound(); music_sounding = 0; music_attack=0;
  if(music_step>=0) music_resume=(music_step+1)%MUSIC_LENGTH;
  music_step = -1;
@@ -44,6 +47,18 @@ static void music_update(void)
  if(!qnx_audio_owner)return;
  voice_update();
  if(voice_busy && !singing_active){if(music_step>=0)music_pause();return;}
+#ifdef PLANT_ICON2
+ music_context(&voice,&mood);
+ if(!sound_enabled)return;
+ if(music_voice!=voice || music_mood!=mood)++music_transitions;
+ music_voice=voice;music_mood=mood;music_voices_seen|=1U<<voice;music_moods_seen|=1U<<mood;
+ pump_update(voice,mood,music_enabled,voice_enabled,title_jam);
+ music_sounding=pump_running;
+ if(pump_running){
+  music_step=(pump_next*4+(unsigned)((unsigned)get_ticks()-pump_tick)/5)%MUSIC_LENGTH;
+  music_title_act=(pump_next/2+title_jam)%4;
+ }else music_step=-1;
+#else
  if(!sound_enabled||!music_enabled)return;
  now=MUSIC_NOW();elapsed=now-music_started;if(elapsed<0)elapsed+=1000000L;
  if(music_step<0||elapsed>=music_interval){
@@ -74,6 +89,7 @@ static void music_update(void)
  if(page==0 && !singing_active && phase==2)hz=music_last_hz;
  tone(hz);music_sounding=hz!=0;music_attack=0;
  if(fresh && music_last_hz)++music_notes_played;
+#endif
 }
 static void sound_start(void) {}
 /* Short cues run in the audio task, quantized to native 50 ms ticks. */
@@ -82,6 +98,13 @@ static void sound_effect(int kind)
  if(!qnx_audio_owner){audio_call(6,kind,0);return;}
  /* Avoid starving the tiny speech FIFO during a blocking speaker cue. */
  if (!sound_enabled || voice_busy) return;
+#ifdef PLANT_ICON2
+ ++sound_cues;
+ if(qnx_context_voice==1){
+  if(voice_enabled && (kind==2||kind==3||kind==4||kind==12))
+   pump_reaction=kind==2?1:2;
+ }else station_accent=(kind==2||kind==7)?STRUM_DOWN:STRUM_UP;
+#else
  music_pause();
  ++sound_cues;
  switch(kind) {
@@ -98,6 +121,7 @@ static void sound_effect(int kind)
  case 7: beep(294,80); beep(196,120); break;             /* incomplete */
  default: beep(440,60); break;
  }
+#endif
 }
 static void sound_action(int a)
 {

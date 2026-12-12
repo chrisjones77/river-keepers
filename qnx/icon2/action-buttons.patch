@@ -1,0 +1,11 @@
+--- a/crates/icon-core/src/icon2.rs
++++ b/crates/icon-core/src/icon2.rs
+@@ -769,7 +769,7 @@
+             }
+         }
+     }
+-    for (k, c) in [(keys::ENTER, 0x0D), (keys::BACKSPACE, 0x08), (keys::TAB, 0x09), (keys::ESC, 0x1B), (keys::SPACE, 0x20)] {
++    for (k, c) in [(keys::ACTION_LEFT, 0xFB), (keys::ACTION_RIGHT, 0xFD), (keys::ENTER, 0x0D), (keys::BACKSPACE, 0x08), (keys::TAB, 0x09), (keys::ESC, 0x1B), (keys::SPACE, 0x20)] {
+         set(&[3, 4, 9, 10, 11, 12], k, c);
+     }
+     for c in b'a'..=b'z' {

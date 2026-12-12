@@ -40,6 +40,9 @@ static long qnx_clock(void) {
 #define MUSIC_NOW() qnx_clock()
 /* The plain QNX console owns only page 1. Keep the software backbuffer,
  * then copy to that reserved page; do not borrow page 2 from the allocator. */
+#ifdef PLANT_ICON2
+#include "video2.h"
+#else
 static void qnx_present(void) {
  int i,y;unsigned offset,n;
  for(i=0;i<graphics_dirty_count;++i){
@@ -51,11 +54,13 @@ static void qnx_present(void) {
  if(graphics_dirty_count)++qnx_presents;
  graphics_damage_reset();io_out(0xF983,io_in(0xF983)|1);
 }
+#endif
 static int platform_cache_init(void){if(!qnx_cache)qnx_cache=alloc_segment(4096);return qnx_cache!=0;}
 static void platform_cache_read(unsigned at,unsigned char *p,unsigned n){memxcpy(my_ds(),p,qnx_cache,at,n);}
 static void platform_sprite_blend(unsigned at,unsigned char *p,int w,int h){sprite_blend(qnx_cache,at,p,w,h);}
 #define PLANT_NATIVE_SPRITE_BLEND 1
 static void platform_cache_write(unsigned at,unsigned char *p,unsigned n){memxcpy(qnx_cache,at,my_ds(),p,n);}
+#ifndef PLANT_ICON2
 static void gfx_palette(int index,int value){io_out(0xF900+index*2,value);}
 static int gfx_init(int mode) {
  unsigned block,off;
@@ -70,6 +75,7 @@ static int gfx_init(int mode) {
  qnx_live=1;
  return 0;
 }
+#endif
 static int qnx_read_key(void){
  int c;
  if(!char_waiting(stdin))return -1;
@@ -84,6 +90,9 @@ static int qnx_read_key(void){
  return c;
 }
 static void gfx_vsync(void){set_timer(0,1,1);}
+#ifdef PLANT_ICON2
+#include "audio2.h"
+#else
 static void tone(unsigned hz){
  unsigned count;
  if(hz<20){out_word(0xFF5E,0x4000);io_out(0xF987,6);qnx_tone_count=0;return;}
@@ -114,6 +123,7 @@ static void gfx_exit(void){
 static void sound_close(void) {
  nosound();irq_disable();memxcpy(0,0x48,my_ds(),qnx_vector,4);irq_enable();
 }
+#endif
 static int qnx_audio_owner,qnx_input_tid,qnx_audio_tid,qnx_task_fault;
 static int qnx_context_voice,qnx_context_mood;
 static int platform_start(void);

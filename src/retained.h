@@ -12,6 +12,14 @@ static int render_nodes[8][5],render_node_count;
 static int render_keys[15][6],render_slots,render_next;
 static long render_full_frames,render_partial_frames,render_cursor_frames;
 static long render_sprite_hits,render_sprite_misses;
+#ifdef PLANT_ICON2
+static void actor(int x,int y,int k,int e){actor_draw(x,y,k,e);}
+static void actor_face(int x,int y,int k,int e){actor_face_draw(x,y,k,e);}
+static void pump(int x,int y,int r){pump_draw(x,y,r);}
+static void river_pal(int x,int y,int k,int e){river_pal_draw(x,y,k,e);}
+#include "pump_scene.h"
+#include "gallery_scene.h"
+#else
 static void render_bounds(int x,int y,int face,int *left,int *top,int *w,int *h)
 {
  int r=x+32,b=y+(face?32:48);
@@ -187,6 +195,8 @@ static void render(void)
  render_cursor(1);pointer_picture();platform_present();
  if(dynamic){render_old_singer=platform_singing();render_old_anim=anim;render_old_pose=pose;render_last_note=note;render_last_pick=title_pick_frame();}
 }
+
+#endif
 
 /* Animation time does not depend on how many input events arrive. */
 static long render_animation_at=-1000L;

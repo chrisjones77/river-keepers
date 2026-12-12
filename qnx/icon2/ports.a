@@ -1,0 +1,12 @@
+        seg 1
+<in_word>:
+        push bp
+        mov bp,sp
+        push dx
+        mov dx,4[bp]
+    b   data 237
+        pop dx
+        pop bp
+        ret
+        seg 3
+        export <in_word>

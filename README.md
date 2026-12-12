@@ -1,14 +1,38 @@
 # River Keepers
 
-A ridiculous, musical water-treatment mystery for the **original ICON (ICON1)**,
+A ridiculous, musical water-treatment mystery for the **ICON and ICON2**,
 written in C and running natively on historical QNX 2. Roll the trackball between
 stations, help expressive characters solve problems, and keep the river flowing
-while a one-bit bluegrass band and synthetic scat singers accompany you.
+to the station’s bluegrass score.
 
-This repository preserves the current ICON1 singing edition. It does not port
-the game to ICON2. The original development folder and disk images remain separate.
+![Ribbit shakes sample bottles, Oxy plays concertina and Post-Bot scrapes a washboard in the ICON2 emulator](docs/media/icon2-band.png)
 
-![River Keepers title running in the ICON1 emulator](docs/media/icon1-title.png)
+**Play a shift** on a prepared workstation with `sh /plant/run`. Select your
+grade, choose **PLAY**, then click **PUMP → LOOK**. Sweep all three mounts.
+The board is green. Why did the night crew hear a hum?
+
+[Player guide and mission solutions](docs/playing.md) ·
+[Classroom activity for grades 4–8](docs/teaching.md) ·
+[Build and install](docs/development.md) ·
+[Emulator results](docs/provenance.md)
+
+## Choose an edition
+
+| | ICON1 | ICON2 |
+| --- | --- | --- |
+| Graphics | Four-ink scenes and cached character poses | Illustrated 320 × 240 scenes in 16 colours |
+| Music | One-bit speaker and five synthesized scat parts | Sampled bluegrass with bass, banjo, mandolin and station variations |
+| Character feedback | 27 spoken lines and captions | Captions, sampled duck calls and beat-driven character reactions |
+| Native build | [ICON1 setup](#build-and-play-on-icon1) | [ICON2 setup](docs/development.md#build-and-play-on-icon2) |
+
+Both editions run the same three mysteries. Collect evidence, decide whether
+the fault is mechanical, a capacity problem or a misleading gauge, and test
+your explanation. A team can also earn a badge by documenting an unresolved
+incident and arranging help. The plant and its numbers are fictional.
+
+![ICON1 title screen with the banjo-playing beaver](docs/media/icon1-title.png)
+
+![ICON2 station, trackball challenge and handoff screens from the illustrated edition](docs/media/icon2-crew.png)
 
 ## Pick it up with a coding agent
 
@@ -19,29 +43,15 @@ optional; this repository contains its own build directions.
 
 ```text
 Use $icon-qnx-native-c to work on this River Keepers checkout.
-Read AGENTS.md and docs/development.md. Preserve its current ICON1 target,
+Read AGENTS.md and docs/development.md. Select the intended hardware target,
 run the host checks, and explain any missing native-development dependencies
 before making gameplay changes.
 ```
 
-## The game
-
-- Animated banjo-playing beaver title screen and four station characters.
-- Trackball challenges for inspection, clean sampling, repair, capacity,
-  calibration and verification.
-- Three missions with grade 4–5 and grade 6–8 interaction sizes and feedback.
-- Native input, music and speech-worker tasks independent of scene drawing.
-- Cached sprites and dirty rectangles, adaptive bluegrass, 27 spoken lines and
-  five short pitch-controlled scat parts.
-- Keyboard alternatives, captions, sound controls and reduced motion.
-
-The processes, numbers and incidents are invented for educational play. This is
-not operator training, engineering software or a live plant-control interface.
-
 ## Target and dependencies
 
-The established target is ICON1 with 1 MiB RAM, Rel 2.11 ROM, QNX 2.05b /
-SSW 4.10.05 and Quantum C. Use [icon-emu](https://github.com/danifunker/icon-emu)
+The tested network uses a 1 MiB fileserver with Rel 2.11 ROM, QNX 2.05b /
+SSW 4.10.05 and Quantum C. ICON2 uses the Video workstation boot path. Use [icon-emu](https://github.com/danifunker/icon-emu)
 with separately obtained system media and tools. No ROM, OS image, compiler,
 SDK library or prelinked native executable is included here.
 
@@ -52,7 +62,7 @@ SDK library or prelinked native executable is included here.
 
 ## Quick host checks
 
-With a C compiler, Python 3 and POSIX make/sh:
+With a C compiler, Python 3, Make, Bash and a POSIX shell:
 
 ```sh
 make check check-elks-ui check-retained check-band check-assets
@@ -62,6 +72,13 @@ These exercise the shared game logic, frontend and renderer. They do **not** run
 QNX. A text-only host preview is available with `./build/plant 0 1` after `make`.
 The `check-elks-ui` name identifies a historical shared-frontend test with mocked
 hardware; it does not require an ELKS installation.
+
+To try the first mystery in the text preview, enter one command per line.
+Use `i`, `s`, `p`, `v`, `d`, `h`, then `q` to inspect, sample, repair, verify,
+document, finish and quit. The preview applies actions directly. The QNX
+editions add the graphical challenges, trackball and music.
+
+For the ICON2 edition, follow the [ICON2 build and play directions](docs/development.md#build-and-play-on-icon2).
 
 ## Build and play on ICON1
 
@@ -88,8 +105,8 @@ On the logged-in workstation, run:
 sh /plant/run
 ```
 
-The native executable and voice banks are built/installed locally. No downloads
-or network connection are needed by the game at runtime.
+The native executable and voice banks are built/installed locally. Keep the emulated fileserver running while you play. The workstation reads
+assets from its disk over the emulated network.
 
 ## Status and limitations
 
@@ -98,7 +115,7 @@ emulator evidence and extraction checks are distinguished in the
 [provenance record](docs/provenance.md). This extraction does not claim a new
 physical-hardware test or human listening acceptance.
 
-The singing is robotic and pitch-quantized. Cold scene/pose rendering remains
+On ICON1, the singing is robotic and pitch-quantized. Cold scene/pose rendering remains
 slower than cached animation. The reference emulator can produce over-range
 peaks when speaker and speech overlap; lowering recorded playback gain is not a
 live mixer fix. See [audio notes](qnx/SINGING.md).

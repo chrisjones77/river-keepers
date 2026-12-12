@@ -2,7 +2,9 @@
 from cli_tools import find_tool
 import pathlib,json,subprocess,argparse,hashlib
 root=pathlib.Path(__file__).resolve().parents[1]; build=root/'build/qnx'
-p=argparse.ArgumentParser();p.add_argument('--socket',default='/tmp/river-keepers.sock');p.add_argument('--skip',type=int,default=0);p.add_argument('--incremental',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--skip',type=int,default=0);p.add_argument('--incremental',action='store_true');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');a=p.parse_args()
+a.socket=a.socket or ('/tmp/river-keepers.sock' if a.target=='icon1' else '/tmp/river-keepers-icon2.sock')
+if a.target=='icon2':build=root/'build/qnx-icon2'
 ci=[find_tool('icon-ci'),'--socket',a.socket]
 def run(*args):
  s=subprocess.check_output(ci+list(args),text=True);print(s,flush=True);return s
@@ -20,7 +22,7 @@ header_hash=hashof(build/'shared.h')
 for n in units[a.skip:]:
  if a.incremental and previous.get('header')==header_hash and previous.get(n)==hashof(build/n):continue
  s=run('run','--timeout','180','cc /tmp/'+n+' -core');logs.append(s)
- if any(x in s for x in ['error','Error','Fatal','unknown','changed','not supported','This should not happen','unable','Unable','No memory','not found']):raise SystemExit('Compile failed: '+n)
+ if any(x in s for x in ['error','Error','Fatal','unknown','changed','not supported','This should not happen','Out of tree space','unable','Unable','No memory','not found']):raise SystemExit('Compile failed: '+n)
 run('run','--timeout','30','cc /tmp/hw.a -core')
 # cc accepts object files and drives the normal native linker.
 link='cc '+' '.join('/tmp/'+n.replace('.c','.o') for n in units)+' /tmp/hw.o s=4096 c=/tmp/plant'

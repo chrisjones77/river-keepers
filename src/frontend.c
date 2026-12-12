@@ -228,6 +228,9 @@ static void render(void){render_full();}
 static void complete_action(int a)
 {
  if(!game_action(&plant,a))return;
+#ifdef PLANT_ICON2
+ if(station==3)crew_react(2,4);
+#endif
  sound_action(a);
  if(a==DOCUMENT)voice_request(25,1);
  sprintf(notice,"%s: done",actions[a].name);
@@ -237,6 +240,9 @@ static void request_action(int a)
 {
  const char *why=game_reason(&plant,a);
  if(why){
+#ifdef PLANT_ICON2
+  if(station==3)crew_react(2,5);
+#endif
   notice_error=1;
   if(a==REPAIR && (!plant.inspected||plant.condition>=80))why="Look first. Repair only a loose mount.";
   else if(a==CALIBRATE && (!plant.sampled||!plant.bias))why="Sample first. Match only a wrong gauge.";
@@ -255,7 +261,11 @@ static int pointer_click(void)
   if(in_rect(110,207,102,16)){page=2;sound_effect(0);}
   else if(in_rect(10,207,72,16))return '1';
   else if(in_rect(230,207,80,16))level=!level;
-  else if(in_rect(30,108,110,95)){title_jam=(title_jam+1)%4;voice_request(26,0);}
+  else if(
+#ifdef PLANT_ICON2
+   title_segment?in_rect(140,65,140,138):
+#endif
+   in_rect(30,108,110,95)){title_jam=(title_jam+1)%4;voice_request(26,0);}
   return 0;
  }
  if(pointer_y>=220){
@@ -277,6 +287,11 @@ static int pointer_click(void)
   return 'l';
  }
  if(page==2){
+#ifdef PLANT_ICON2
+  if(map_segment){
+   i=art_map_target();if(i>=0){station=i;tool=0;page=6;sound_effect(1);}
+  }else
+#endif
   if(pointer_y>=48&&pointer_y<=139){
    for(i=0;i<4;++i)if(pointer_x>=12+i*76&&pointer_x<80+i*76){station=i;tool=0;page=6;sound_effect(1);break;}
   }
@@ -297,7 +312,16 @@ static int read_pointer(void)
   if(pointer_x>319)pointer_x=319;
  if(pointer_y<24)pointer_y=24;
   if(pointer_y>239)pointer_y=239;
- if(pointer_x!=ox||pointer_y!=oy){if(challenge>=0)challenge_motion(ox,oy);return 1;}
+ if(pointer_x!=ox||pointer_y!=oy){
+#ifdef PLANT_ICON2
+  if(page==2 && map_segment){
+   int hover=art_map_target();
+   if(hover>=0){station=hover;tool=0;}
+  }
+#endif
+  if(challenge>=0)challenge_motion(ox,oy);
+  return 1;
+ }
  return 0;
 }
 
@@ -448,6 +472,9 @@ int main(int argc, char **argv)
  printf("SPEECH chip=%d enabled=%d clips=%u faults=%u bank=%d\n",voice_present,voice_enabled,voice_played,voice_faults,voice_fd>=0);
  printf("SPEECH gap_ms=%ld failed_mask=%lu\n",voice_max_gap,voice_failed_mask);
  printf("SOUND enabled=%d cues=%u\n", sound_enabled, sound_cues);
+#ifdef PLANT_ICON2
+ printf("PLAYERS lab=%u air=%u office=%u\n",player_seen[0],player_seen[1],player_seen[2]);
+#endif
  printf("LEARNING grade=%s won=%u retries=%u pending=%d\n",level?"6-8":"4-5",challenges_won,challenge_misses,challenge);
  printf("SCORE voices=%u moods=%u transitions=%u\n",music_voices_seen,music_moods_seen,music_transitions);
  printf("TITLE frames=%lu\n",title_frames);

@@ -31,3 +31,10 @@ check-band: | build
 check-assets:
 	python3 tests/singing_assets.py
 .PHONY: check-elks-ui check-retained check-band check-assets
+
+# Guest compiler runs on the fileserver attached to SOCKET.
+PYTHON ?= python3
+icon1 icon2:
+	$(PYTHON) qnx/prepare.py --target $@
+	$(PYTHON) qnx/build.py --target $@ $(if $(SOCKET),--socket $(SOCKET))
+.PHONY: icon1 icon2

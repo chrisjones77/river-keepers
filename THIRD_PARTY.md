@@ -15,4 +15,6 @@
   not included and are not covered by the above open-source licenses.
 
 The retained `src/elks_*` adapters are historical shared-frontend source used by
-host regression tests; the standalone supported build documented here is ICON1 QNX.
+host regression tests; the two native editions target ICON1 and ICON2 on QNX 2.
+Pillow prepares indexed graphics on the host. FFmpeg encodes demonstration
+recordings. Both tools are installed separately.

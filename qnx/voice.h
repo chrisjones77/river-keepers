@@ -18,8 +18,10 @@ static void voice_stop(void){
 }
 static void voice_init(void){
  if(!qnx_audio_owner)return;
+#ifndef PLANT_ICON2
  voice_admin=speech_tid(19);voice_present=voice_admin>0;
  voice_file=fopen("/plant/voices","r");voice_fd=voice_file?1:-1;singing_init();
+#endif
 }
 static void voice_update(void){
  unsigned n,i,at;int completed;long now,gap,elapsed;
@@ -61,6 +63,10 @@ static void voice_update(void){
 static void voice_request(int id,int replace){
  long elapsed;
  if(!qnx_audio_owner){voice_id=id;voice_dirty=1;audio_call(3,id,replace);return;}
+#ifdef PLANT_ICON2
+ if(qnx_context_voice==1 && id==1 && voice_enabled && sound_enabled)pump_reaction=2;
+ return;
+#endif
  if(id<0 || id>=VOICE_COUNT)return;
  elapsed=MUSIC_NOW()-voice_retry_at;if(elapsed<0)elapsed+=1000000L;
  if(!replace && (voice_busy||elapsed<8000L))return;

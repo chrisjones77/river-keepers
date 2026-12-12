@@ -12,7 +12,9 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements-dev.txt
       - run: make check check-elks-ui check-retained check-band check-assets
-      - run: python qnx/prepare.py
+      - run: python qnx/prepare.py --target icon1
+      - run: python qnx/prepare.py --target icon2
+      - run: python tests/install.py
       - name: Check external-tool entrypoints without starting a guest
         run: |
           python qnx/build.py --help

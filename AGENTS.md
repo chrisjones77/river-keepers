@@ -1,8 +1,8 @@
 # Working on River Keepers
 
-This repository preserves the original ICON1 native QNX game. Read README.md,
+This repository builds River Keepers for ICON1 and ICON2. Read README.md,
 docs/development.md and docs/provenance.md before changing the build or target.
-Do not silently turn this into an ICON2, ELKS or modern QNX Neutrino port.
+Keep native device and build changes scoped to the selected target.
 
 Use the public [ICON QNX Native C skill](https://github.com/chrisjones77/skills/tree/main/icon-qnx-native-c)
 when available (`$icon-qnx-native-c`). Its README explains installation; its

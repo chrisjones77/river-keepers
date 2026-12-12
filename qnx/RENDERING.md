@@ -1,5 +1,8 @@
 # Retained native renderer
 
+This page describes the ICON1 edition. For the ICON2 sampled audio and
+16-colour renderer, see the [ICON2 guide](../docs/development.md#build-and-play-on-icon2).
+
 The original dirty-renderer measurements below describe that edition; the singing
 extension adds a speech worker and moves the console backup into a separate owned
 19,200-byte QNX segment. See [SINGING.md](SINGING.md).

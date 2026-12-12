@@ -1,8 +1,8 @@
 # Extraction and verification
 
 River Keepers was developed as `icon/wrbg-plant` in an icon-emu working tree.
-This standalone repository preserves its current **ICON1 native QNX singing
-edition**, without changing gameplay or introducing an ICON2 port.
+The initial standalone import preserved the **ICON1 native QNX singing edition**.
+The ICON2 adapter was added after that import.
 
 `import-manifest.json` records SHA-256 hashes of imported gameplay, adapters and
 runtime assets. They matched the source folder at extraction. The standalone
@@ -16,8 +16,7 @@ folder on a clean checkout, use an independent default socket, and pin the
 optional recorder's external emulator dependency. Historical machine-specific
 packaging scripts and prepared binaries/images were not imported. External TTS
 source/data are linked rather than bundled; existing derived voice assets and
-required notices are retained. The shared source includes legacy adapters, but
-only the ICON1 native QNX build is the supported guest target here.
+required notices are retained. The shared source also includes legacy adapters.
 
 ## Checks performed on the standalone copy
 
@@ -40,10 +39,123 @@ joins. The combined raw audio had occasional over-range peaks; recording gain
 was reduced for its encoded demo. No physical-hardware or separate human
 listening acceptance is claimed.
 
-The two images in `media/` are unchanged frames from that earlier actual-emulator
+The two ICON1 images in `media/` are unchanged frames from that earlier actual-emulator
 recording: title/Beaver at 14 seconds and pump/Quack at 40 seconds. They illustrate
 this imported edition, not a new run after extraction.
 
 Original disk images, compiled executables, full recordings and the original
 working folder remain outside this repository. No original source or media was
 moved or deleted by the extraction.
+
+## Pump mission on both native targets
+
+Both Make targets were compiled with Quantum C and played through the grade
+4–5 Pump Room Hum mission on separate copies of the QNX 2.05b / SSW 4.10.05
+disk. The ICON2 booted as a network Video workstation on node 24 with
+`ws2_high_boot`. Its emulator used revision `ad760e3` with the two ACTION
+key mappings documented in the development guide.
+
+Both guest receipts reported four challenge wins, two retries, a verified
+handoff, zero input overflow and clean input/audio task joins. ICON1 used its
+speech worker. ICON2 used captions and the sampled pluck. The ICON2 pump
+screenshot had 16 distinct colours; its captured WAV contained varying signed
+samples. The test ran in emulation. Release 5.00 and physical machines have
+separate verification requirements.
+
+## ICON2 pump ensemble
+
+With the sampled band playing, the rapid-input pump mission completed with
+four challenge wins, two deliberate retries and zero queue overflows. The
+audio task dispatched 60 two-beat phrases including seven Quack reactions.
+Both application child tasks joined cleanly. Comparing captured PCM with the
+generated bank identified all three chord phrases and both reaction contours.
+
+Two runs of the 24-move visible-cursor probe at the pump gave a median of
+396 ms each, with maxima of 1.12 and 1.15 seconds. The previous single-pluck
+build on the same emulated profile measured medians of 412 and 429 ms and a
+maximum of 1.25 seconds. These are scripted guest-time measurements at this
+station. They include redraw delay and the probe's framebuffer sampling interval.
+
+## ICON2 station score
+
+All three missions completed with verified handoffs and zero input overflows
+in the emulator with the station score playing. A separate rapid pump mission
+with the music toggled off also completed. Matching its DAC recording against
+the PCM bank located eleven upward chord brushes and one downward brush.
+The original seven pump phrases still match the earlier bank byte for byte.
+
+## ICON2 illustrated scenes
+
+The three River Keepers concept illustrations were generated for this project,
+reduced to the emulator's palette and adapted into editable indexed PNGs.
+The host asset compiler removes the painted pointer and loose-mount hint,
+registers the live targets, and builds the animation frames.
+
+On the same emulated 1 MiB configuration with the sampled band playing,
+24 scripted movements at the previous pump station measured a 379.4 ms
+median and a 1,121.8 ms maximum from movement to visible cursor. The
+illustrated build produced the following guest-time measurements.
+
+| Scene | Movements | Median | Maximum |
+| --- | ---: | ---: | ---: |
+| Title | 24 | 99 ms | 198 ms |
+| Map | 24 | 115.5 ms | 198 ms |
+| Pump station | 24 | 99 ms | 198 ms |
+| Mount inspection | 24 | 132 ms | 198 ms |
+
+The probe polls the emulator framebuffer. Times include its sampling interval.
+During a separate inspection, switching motion off froze the art region;
+switching it back on produced changing frames. The demonstration uses
+the emulator's DAC recording with gain normalization.
+
+On a fresh boot of the illustrated build, the three rapid-input missions
+each finished with a verified handoff, zero input overflows and both child
+tasks joined. The audio task reported a maximum polling gap of one 50 ms guest tick
+in every mission. The input task reached two ticks in the grades 6–8 run.
+
+## Illustrated ICON2 stations and field guide
+
+The lab, blower house, office, bandstand, waterworks and repair bench were
+cropped from an original AI-generated illustration sheet and indexed for
+the ICON2 palette. The build draws the route, wrench targets, setting scales
+and verification chart at the game’s input coordinates. The README montage
+uses actual emulator frames. The screenshots include both grade settings.
+
+All three missions completed in the emulator with a verified handoff,
+zero input overflow and both QNX child tasks joined. The framebuffer test
+also visited an early handoff and the reference pages. With the music
+enabled, 24 moves in each scene gave these times to a visible cursor.
+
+| Scene | Median guest time | Maximum guest time |
+| --- | ---: | ---: |
+| Lab | 99 ms | 165 ms |
+| Blower house | 132 ms | 198 ms |
+| Office | 99 ms | 165 ms |
+| Sample route | 132 ms | 198 ms |
+
+## ICON2 station musicians
+
+The strip in the README uses three cropped frames from the station-band
+emulator recording. Its captions sit outside the guest screen. The soundtrack
+uses the guest DAC recording with loudness normalization and short fades at
+the edits. The character instruments illustrate the existing station music.
+
+The gauge mission capture at `6cd8add` exercised a spilled sample, a low
+capacity setting and a misplaced graph reading. The capture compared the
+displayed pixels with the generated poses. Each player's six-bit mask reached
+63, covering all four playing positions, a celebration and a retry. The
+motion-off and tune-off probes each returned the resting pose. The shift ended
+at tick 10 with five challenge wins, three retries, a verified handoff and
+zero input overflows. Both child tasks joined. A separate rapid pump run
+passed after returning from the lab to the pump.
+
+| Station | Moves | Median guest time to visible pointer | Maximum |
+| --- | ---: | ---: | ---: |
+| Ribbit's lab | 24 | 148.45 ms | 198 ms |
+| Oxy's blower house | 24 | 132 ms | 198 ms |
+| Post-Bot's office | 24 | 165 ms | 198 ms |
+
+These measurements include the framebuffer polling interval. The probe
+measures movement in an open room. Loading a new performer also requires
+disk reads. See [capture directions](development.md#capture-the-icon2-station-musicians)
+to repeat the recording and pose checks.
