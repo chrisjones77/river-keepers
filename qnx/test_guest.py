@@ -5,7 +5,8 @@ No in-game state injection. Requires a logged-in workstation, slot 1.
 """
 import subprocess,pathlib,argparse,json,re,wave
 root=pathlib.Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--grade',type=int,default=0);p.add_argument('--scenario',type=int,default=0);p.add_argument('--rapid',action='store_true');p.add_argument('--output',default='build/qnx-rtos/evidence');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--grade',type=int,default=0);p.add_argument('--scenario',type=int,default=0);p.add_argument('--rapid',action='store_true');p.add_argument('--music-off',action='store_true',help='check ICON2 action cues with the tune muted');p.add_argument('--output',default='build/qnx-rtos/evidence');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');a=p.parse_args()
+if a.music_off and a.target!='icon2':p.error('--music-off requires --target icon2')
 a.socket=a.socket or ('/tmp/river-keepers.sock' if a.target=='icon1' else '/tmp/river-keepers-icon2.sock')
 out=root/a.output;out.mkdir(exist_ok=True,parents=True)
 ci=[find_tool('icon-ci'),'--socket',a.socket]
@@ -49,8 +50,10 @@ if a.target=='icon2':
  cmd('type','1','stty -edit -echo\\r');idle(1)
  audio_file=wave.open(str(out/'pump.wav'),'wb')
  cmd('icon2-audio','0','start')
- cmd('type','1',f'/plant/plant >{receipt_file}\\r');idle(8)
+ # Give the segmented PCM bank time to load. Drain capture during startup.
+ cmd('type','1',f'/plant/plant >{receipt_file}\\r');idle(8);idle(7)
 else:cmd('type','1','sh /plant/run\\r');idle(7)
+if a.music_off:key('t')
 if a.grade:click(270,215)
 click(160,215)
 for i in range(a.scenario):key('n')
@@ -119,7 +122,13 @@ if a.target=='icon2':
   samples=array.array('h',sound.readframes(sound.getnframes()))
  assert len(set(samples))>100 and min(samples)<0<max(samples),'missing sampled audio'
  # A full emulator transition buffer used to drop the rest of the soundtrack.
- for start in range(10*rate,len(samples)-5*rate,3*rate):
-  assert max(samples[start:start+3*rate])>32,f'silent capture near {start//rate}s'
+ if a.music_off:
+  assert 'MUSIC enabled=0' in receipt
+  # Skip startup. Actions should make sound, with audible rests between them.
+  levels=[max(samples[i:i+rate]) for i in range(20*rate,len(samples)-rate,rate)]
+  assert max(levels)>100 and min(levels)<32,'expected isolated action cues'
+ else:
+  for start in range(10*rate,len(samples)-5*rate,3*rate):
+   assert max(samples[start:start+3*rate])>32,f'silent capture near {start//rate}s'
  print(f'ICON2 pump: {len(colours)} colours, audio range {min(samples)} to {max(samples)}')
 print('PASS native QNX mission and retry gates',flush=True)

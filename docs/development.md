@@ -132,18 +132,21 @@ Use a dedicated text console with the DAC and DMA0 idle. The pump audio task sel
 Each phrase contains a sustained bass, a banjo roll and a mandolin backbeat.
 A wrong guess cues a descending double quack; a successful inspection or repair
 cues a rising answer. These are synthesized duck calls stored as PCM. Dialogue
-uses captions. Other stations use the single pluck.
+uses captions. The title and map share a pickup. The lab, blower and office
+each have a different picked figure. Action cues select a musical answer at
+the phrase boundary. With music off, a short brushed chord gives feedback.
 
 Source for the arrangement and timbres is [pump_score.py](../qnx/icon2/pump_score.py).
-Preparation generates a 112,000-byte bank of signed little-endian 8 kHz samples.
+Preparation generates a 192,000-byte bank of signed little-endian 8 kHz samples.
 Installation copies it to `/plant/pumpband`. Before starting the input and
-audio tasks, the game loads seven one-second phrases into separate QNX segments.
+audio tasks, the game loads eleven one-second phrases and two half-second strums into separate QNX segments.
 DMA plays directly from these segments while the renderer draws. Two phrases
 carry the calls alone for use when music is off.
 
 Use `qnx/test_guest.py --target icon2 --rapid` for the mission with rapid
 input. It records the emulator DAC in short chunks and checks the guest's
-phrase and reaction counts. On a logged-in workstation with the game closed,
+phrase and reaction counts. Add `--music-off` to check for action cues
+and rests with the tune muted. On a logged-in workstation with the game closed,
 `python3 qnx/test_cursor_latency.py --socket /tmp/river-keepers-icon2.sock`
 measures 24 trackball movements at the pump. It samples the framebuffer until
 the pointer appears at each new position and reports elapsed guest time.

@@ -115,7 +115,7 @@ static void audio_task(void) {
    page=packet.title?0:2;title_jam=packet.jam;
    if(!sound_enabled || !music_enabled){
 #ifdef PLANT_ICON2
-    if(qnx_context_voice!=1 || !sound_enabled)
+    if(!sound_enabled)
 #endif
     music_pause();
    }

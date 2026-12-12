@@ -59,7 +59,55 @@ def phrase(index):
     return pcm
 
 
+# Two beats each. Times are eighth-note subdivisions, including swung pickups.
+RIFFS = [
+    [(0,392),(1.5,494),(2,587),(3,659),(4,784),(6,659),(7,587)], # title pickup
+    [(0,523),(2,659),(3.25,587),(4,523),(6,392)],                 # sample-room lilt
+    [(0,294),(1,370),(2,440),(4,587),(5,440),(6,370),(7,294)],    # blower walk
+    [(0,494),(2,440),(3,392),(4,330),(6,392)],                    # office cadence
+]
+
+
+def station_phrase(index):
+    riff = RIFFS[index]
+    root, chord, _ = CHORDS[(0,1,2,0)[index]]
+    pcm = bytearray()
+    for i in range(RATE):
+        t = i / RATE
+        mix = .30 * string(t, root, 1.7, (1,.48,.21))
+        for start, hz in riff:
+            age = t - start / 8
+            if 0 <= age < .35:
+                mix += .24 * string(age, hz, 9, (.86,.39,.24,.13))
+        for start in (.25,.75):
+            for course, hz in enumerate(chord[:3]):
+                age = t - start - .009*course
+                if 0 <= age < .18:
+                    mix += .09 * string(age, hz*1.002, 28, (1,.4,.12))
+        pcm.extend(struct.pack('<h', round(26000*mix*min(1,(1-t)*300))))
+    return pcm
+
+
+def strum(descending):
+    # A thumb-brushed chord, with a palm mute for a rejected action.
+    pcm = bytearray()
+    strings = (440,370,294,147) if descending else (196,392,494,587)
+    for i in range(RATE//2):
+        t = i / RATE
+        mix = 0
+        for course, hz in enumerate(strings):
+            age = t-course*.028
+            if age >= 0:
+                mix += .21*string(age,hz,16 if descending else 9,(1,.52,.18))
+        pcm.extend(struct.pack('<h',round(27000*mix*min(1,(.5-t)*300))))
+    return pcm
+
+
 def write_bank(path):
     with path.open('wb') as out:
         for index in range(7):
             out.write(phrase(index))
+        for index in range(len(RIFFS)):
+            out.write(station_phrase(index))
+        for descending in (False, True):
+            out.write(strum(descending))

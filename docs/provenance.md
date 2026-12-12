@@ -75,3 +75,11 @@ Two runs of the 24-move visible-cursor probe at the pump gave a median of
 build on the same emulated profile measured medians of 412 and 429 ms and a
 maximum of 1.25 seconds. These are scripted guest-time measurements at this
 station. They include redraw delay and the probe's framebuffer sampling interval.
+
+## ICON2 station score
+
+All three missions completed with verified handoffs and zero input overflows
+in the emulator with the station score playing. A separate rapid pump mission
+with the music toggled off also completed. Matching its DAC recording against
+the PCM bank located eleven upward chord brushes and one downward brush.
+The original seven pump phrases still match the earlier bank byte for byte.
