@@ -6,7 +6,8 @@ stations, help expressive characters solve problems, and keep the river flowing
 to the station’s bluegrass score.
 
 ICON1 plays the one-bit band with synthesized voices. The native ICON2 build uses a
-320×240 16-colour display, sampled plucked strings and on-screen dialogue. Both
+320×240 16-colour display and on-screen dialogue. At the pump station, bass rings
+under banjo rolls and mandolin chops, and Quack answers with sampled calls. Both
 executables use the same missions, characters and trackball challenges.
 
 ![River Keepers title running in the ICON1 emulator](docs/media/icon1-title.png)

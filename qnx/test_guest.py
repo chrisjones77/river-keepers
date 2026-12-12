@@ -3,7 +3,7 @@ from cli_tools import find_tool
 """Play real QNX guest challenges with trackball movement and ACTION clicks.
 No in-game state injection. Requires a logged-in workstation, slot 1.
 """
-import subprocess,pathlib,argparse,json,re
+import subprocess,pathlib,argparse,json,re,wave
 root=pathlib.Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--grade',type=int,default=0);p.add_argument('--scenario',type=int,default=0);p.add_argument('--rapid',action='store_true');p.add_argument('--output',default='build/qnx-rtos/evidence');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');a=p.parse_args()
 a.socket=a.socket or ('/tmp/river-keepers.sock' if a.target=='icon1' else '/tmp/river-keepers-icon2.sock')
@@ -14,7 +14,24 @@ def cmd(*s):
   if s[0]=='click':s=('icon2-key','0','49')
   else:s=('icon2-'+s[0],'0',*s[2:])
  return subprocess.check_output(ci+list(s),text=True)
-def idle(t=1):cmd('idle',str(t))
+# The emulator buffers a bounded number of DAC transitions, not a whole
+# mission. Drain between input events while preserving the exact input timing.
+audio_file=None
+audio_elapsed=0
+def drain_audio():
+ chunk=out/'pump-chunk.wav'
+ cmd('icon2-audio','0','save',str(chunk))
+ with wave.open(str(chunk),'rb') as part:
+  if audio_file.tell()==0:audio_file.setparams(part.getparams())
+  audio_file.writeframes(part.readframes(part.getnframes()))
+ chunk.unlink()
+def idle(t=1):
+ global audio_elapsed
+ cmd('idle',str(t))
+ if audio_file:
+  audio_elapsed+=t
+  if audio_elapsed>=6:
+   drain_audio();audio_elapsed=0
 def key(s):cmd('type','1',s);idle(2.5)
 x,y=160,120
 log=[]
@@ -30,6 +47,7 @@ if a.target=='icon2':
  import secrets
  receipt_file='/tmp/rk'+secrets.token_hex(4)
  cmd('type','1','stty -edit -echo\\r');idle(1)
+ audio_file=wave.open(str(out/'pump.wav'),'wb')
  cmd('icon2-audio','0','start')
  cmd('type','1',f'/plant/plant >{receipt_file}\\r');idle(8)
 else:cmd('type','1','sh /plant/run\\r');idle(7)
@@ -70,12 +88,16 @@ click(275,185) # finish
 shot('reward')
 key('q');idle(2)
 if a.target=='icon2':
- cmd('icon2-audio','0','save',str(out/'pump.wav'))
+ drain_audio();audio_file.close();audio_file=None
  cmd('type','1','stty +edit +echo\\r');idle(1)
  receipt=cmd('run','cat '+receipt_file)
  cmd('run','rm '+receipt_file)
 else:receipt=cmd('screen','1')
-receipt='TASKS '+receipt.rsplit('TASKS ',1)[-1];(out/f'g{a.grade}-s{a.scenario}{"-rapid" if a.rapid else ""}-receipt.txt').write_text(receipt)
+if a.target=='icon2':
+ band=re.search(r'PUMP cells=(\d+) reactions=(\d+)',receipt)
+ assert band and min(map(int,band.groups()))>0,'pump phrases or Quack reactions missing'
+else:receipt='TASKS '+receipt.rsplit('TASKS ',1)[-1]
+(out/f'g{a.grade}-s{a.scenario}{"-rapid" if a.rapid else ""}-receipt.txt').write_text(receipt)
 print(receipt,flush=True)
 assert 'TASKS started=2 joined=2 faults=0' in receipt,'task lifecycle failed'
 assert 'overflow=0' in receipt,'input overflow'
@@ -93,7 +115,11 @@ if a.target=='icon2':
  assert len(colours)==16,f'pump station rendered {len(colours)} colours'
  with wave.open(str(out/'pump.wav'),'rb') as sound:
   assert sound.getsampwidth()==2 and sound.getnchannels()==1
+  rate=sound.getframerate()
   samples=array.array('h',sound.readframes(sound.getnframes()))
  assert len(set(samples))>100 and min(samples)<0<max(samples),'missing sampled audio'
+ # A full emulator transition buffer used to drop the rest of the soundtrack.
+ for start in range(10*rate,len(samples)-5*rate,3*rate):
+  assert max(samples[start:start+3*rate])>32,f'silent capture near {start//rate}s'
  print(f'ICON2 pump: {len(colours)} colours, audio range {min(samples)} to {max(samples)}')
 print('PASS native QNX mission and retry gates',flush=True)

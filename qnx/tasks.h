@@ -9,6 +9,9 @@ struct input_packet {
  struct input_event events[INPUT_BATCH];
 };
 struct audio_packet {
+#ifdef PLANT_ICON2
+ unsigned cells,calls;
+#endif
  int command,argument,replace,all_on,tune_on,voice_on,voice,mood,title,jam;
  int sounding,act,busy,present,bank,step,singer,songready;
  unsigned songs,songframes;int courier_joined,courier_fault;
@@ -79,6 +82,9 @@ static void input_task(void) {
  track_stop();exit(0);
 }
 static void audio_snapshot(struct audio_packet *p,unsigned cycles,unsigned gap) {
+#ifdef PLANT_ICON2
+ p->cells=pump_cells;p->calls=pump_calls;
+#endif
  p->sounding=music_sounding;p->act=music_title_act;p->busy=voice_busy;
  p->present=voice_present;p->bank=voice_fd;p->step=music_step;p->hz=music_last_hz;
  p->played=voice_played;p->faults=voice_faults;p->voices=music_voices_seen;
@@ -107,7 +113,12 @@ static void audio_task(void) {
    sound_enabled=packet.all_on;music_enabled=packet.tune_on;voice_enabled=packet.voice_on;
    qnx_context_voice=packet.voice;qnx_context_mood=packet.mood;
    page=packet.title?0:2;title_jam=packet.jam;
-   if(!sound_enabled || !music_enabled)music_pause();
+   if(!sound_enabled || !music_enabled){
+#ifdef PLANT_ICON2
+    if(qnx_context_voice!=1 || !sound_enabled)
+#endif
+    music_pause();
+   }
    if(!sound_enabled || !voice_enabled)voice_stop();
    if(packet.command==3)voice_request(packet.argument,packet.replace);
    if(packet.command==4)voice_stop();
@@ -149,9 +160,12 @@ static void audio_call(int command,int argument,int replace) {
 static int platform_start(void) {
  set_priority(8);
  if(gfx_init(0)<0)return -1;
+#ifdef PLANT_ICON2
+ if(!pump_load()){gfx_exit();return -1;}
+#endif
  qnx_input_tid=fork();
  if(qnx_input_tid==0)input_task();
- if(qnx_input_tid<0){qnx_input_tid=0;gfx_exit();return -1;}
+ if(qnx_input_tid<0){qnx_input_tid=0;platform_stop();return -1;}
  ++qnx_children_started;
  input_message.command=1;
  if(!task_send(qnx_input_tid,&input_message,&input_reply,sizeof(input_message))){platform_stop();return -1;}
@@ -202,9 +216,15 @@ static void platform_stop(void) {
   set_timer(1,1,500);status=wait();set_timer(4,1,0);
   if(status>0)++qnx_children_joined;else qnx_task_fault=1;
  }
+#ifdef PLANT_ICON2
+ pump_free();
+#endif
  gfx_exit();
 }
 static void platform_receipt(void) {
+#ifdef PLANT_ICON2
+ printf("PUMP cells=%u reactions=%u\n",audio_reply.cells,audio_reply.calls);
+#endif
  printf("TASKS started=%d joined=%d faults=%d\n",qnx_children_started,qnx_children_joined,qnx_task_fault);
  printf("INPUT samples=%u highwater=%u overflow=%u maxgap=%u age=%u\n",input_samples,input_highwater,input_seen_overflow,input_maxgap,input_max_age);
  printf("AUDIO cycles=%u maxgap=%u\n",audio_cycles,audio_maxgap);

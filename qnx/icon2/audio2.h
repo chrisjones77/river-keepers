@@ -67,3 +67,57 @@ static void tone(unsigned hz){
 }
 static void beep(unsigned hz,unsigned ms){tone(hz);set_timer(0,1,(ms+49)/50);nosound();}
 static void sound_close(void){nosound();dac_owned=0;}
+
+/* Keep PCM outside the game's near data segment. Load once, before forking,
+ * so neither disk access nor synthesis runs on the input/audio hot path. */
+static unsigned pump_seg[7],pump_cells,pump_calls;
+static int pump_running,pump_next,pump_reaction,pump_current;
+static unsigned pump_tick;
+static void pump_free(void){
+ int i;
+ for(i=0;i<7;++i)if(pump_seg[i]){free_segment(pump_seg[i]);pump_seg[i]=0;}
+}
+static int pump_load(void){
+ FILE *f;int i,off;
+ unsigned char buf[400];
+ f=fopen("/plant/pumpband","r");if(!f)return 0;
+ for(i=0;i<7;++i){
+  pump_seg[i]=alloc_segment(1000);
+  if(!pump_seg[i])break;
+  for(off=0;off<16000;off+=400){
+   if(fread(buf,1,400,f)!=400)break;
+   memxcpy(pump_seg[i],off,my_ds(),buf,400);
+  }
+  if(off!=16000)break;
+ }
+ fclose(f);
+ if(i!=7){pump_free();return 0;}
+ return 1;
+}
+static void pump_stop(void){
+ if(pump_running)nosound();
+ pump_running=0;pump_reaction=0;pump_next=0;
+}
+static void pump_play(int cell){
+ long address=(long)pump_seg[cell]*16L;
+ nosound();
+ io_out(0xf7e2,19);io_out(0xf7e4,124);io_out(0xf7e6,49);
+ out_word(0xf6c0,(unsigned)address);out_word(0xf6c2,(unsigned)(address>>16));
+ out_word(0xf6c4,0xf7e8);out_word(0xf6c6,0);out_word(0xf6c8,8000);
+ out_word(0xf6ca,0x16a7);io_out(0xf7e0,dac_control|1);
+ pump_tick=(unsigned)get_ticks();pump_running=1;pump_current=cell;
+ ++pump_cells;if(cell>=3)++pump_calls;
+}
+static void pump_update(int tune,int voices){
+ static int changes[8]={0,0,1,0,2,1,2,0};
+ int cell;
+ unsigned age=(unsigned)((unsigned)get_ticks()-pump_tick);
+ if(!dac_owned)return;
+ if(!voices)pump_reaction=0;
+ if(pump_running && ((pump_current>=3&&!voices)||(!tune&&pump_current<5)))pump_running=0;
+ else if(pump_running && age<20 && !(pump_reaction && age>=5 && age%5==0))return;
+ if(pump_reaction){cell=(tune?2:4)+pump_reaction;pump_reaction=0;}
+ else if(tune)cell=changes[pump_next];
+ else{nosound();pump_running=0;return;}
+ pump_next=(pump_next+1)%8;pump_play(cell);
+}

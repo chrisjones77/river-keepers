@@ -40,6 +40,8 @@ for name in ['retained.h','scene.h','challenges.h','title.h','title_art.h','blue
  (OUT/name).write_text((ROOT/'src'/name).read_text())
 for name in ['platform.h','voice.h','sound.h','tasks.h','band.h','singing.h','singing_index.h','speech_worker.h']:(OUT/name).write_text((ROOT/'qnx'/name).read_text())
 if target=='icon2':
+ from icon2.pump_score import write_bank
+ write_bank(OUT/'pumpband')
  for name in ('audio2.h','video2.h'):
   (OUT/name).write_bytes((ROOT/'qnx/icon2'/name).read_bytes())
 units=['game.c','handoff.c','trends.c','scenario_pump.c','scenario_freshet.c','scenario_instrument.c','icon_graphics.c']

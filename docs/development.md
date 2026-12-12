@@ -128,9 +128,27 @@ python3 qnx/test_guest.py --target icon2 --output build/icon2/evidence
 ```
 
 For manual play, enter `sh /plant/run` at the ICON2 workstation.
-Use a dedicated text console with the DAC and DMA0 idle. The audio task
-plays a finite signed PCM pluck for the bass, chop and roll notes. Dialogue
-uses captions on this target. The renderer expands dirty sprite rows into
+Use a dedicated text console with the DAC and DMA0 idle. The pump audio task selects original two-beat phrases at 120 BPM.
+Each phrase contains a sustained bass, a banjo roll and a mandolin backbeat.
+A wrong guess cues a descending double quack; a successful inspection or repair
+cues a rising answer. These are synthesized duck calls stored as PCM. Dialogue
+uses captions. Other stations use the single pluck.
+
+Source for the arrangement and timbres is [pump_score.py](../qnx/icon2/pump_score.py).
+Preparation generates a 112,000-byte bank of signed little-endian 8 kHz samples.
+Installation copies it to `/plant/pumpband`. Before starting the input and
+audio tasks, the game loads seven one-second phrases into separate QNX segments.
+DMA plays directly from these segments while the renderer draws. Two phrases
+carry the calls alone for use when music is off.
+
+Use `qnx/test_guest.py --target icon2 --rapid` for the mission with rapid
+input. It records the emulator DAC in short chunks and checks the guest's
+phrase and reaction counts. On a logged-in workstation with the game closed,
+`python3 qnx/test_cursor_latency.py --socket /tmp/river-keepers-icon2.sock`
+measures 24 trackball movements at the pump. It samples the framebuffer until
+the pointer appears at each new position and reports elapsed guest time.
+
+The renderer expands dirty sprite rows into
 packed 4-bit pixels on a separately allocated display page.
 
 `make icon1` keeps the original compiler output in `build/qnx`.

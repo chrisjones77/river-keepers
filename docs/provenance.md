@@ -61,3 +61,17 @@ speech worker. ICON2 used captions and the sampled pluck. The ICON2 pump
 screenshot had 16 distinct colours; its captured WAV contained varying signed
 samples. The test ran in emulation. Release 5.00 and physical machines have
 separate verification requirements.
+
+## ICON2 pump ensemble
+
+With the sampled band playing, the rapid-input pump mission completed with
+four challenge wins, two deliberate retries and zero queue overflows. The
+audio task dispatched 60 two-beat phrases including seven Quack reactions.
+Both application child tasks joined cleanly. Comparing captured PCM with the
+generated bank identified all three chord phrases and both reaction contours.
+
+Two runs of the 24-move visible-cursor probe at the pump gave a median of
+396 ms each, with maxima of 1.12 and 1.15 seconds. The previous single-pluck
+build on the same emulated profile measured medians of 412 and 429 ms and a
+maximum of 1.25 seconds. These are scripted guest-time measurements at this
+station. They include redraw delay and the probe's framebuffer sampling interval.
