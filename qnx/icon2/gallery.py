@@ -2,6 +2,7 @@
 import json
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from .pump_art import indexed, packed
+from .players import cel, compile_players
 
 FONT = ImageFont.load_default(size=11)
 SMALL = ImageFont.load_default(size=9)
@@ -16,6 +17,12 @@ def lettering(im, xy, text, ink=1, font=FONT):
 def compile_gallery(source, dest):
     rooms = {name:indexed(source/(name+'.png')) for name in
              ('lab','air','office','bench','waterworks','bandstand')}
+    compile_players(rooms, dest)
+    def resting_panel(panel, name, width, height, top):
+        base=ImageOps.fit(rooms[name],(320,115),Image.Resampling.NEAREST,centering=(.5,.16))
+        performer=cel(base,name,0)
+        panel.paste(performer.crop((0,12,performer.width,12+height)),
+                    (((width-performer.width)//2 & ~1),top))
     scenes = []
     records = []
     constants = []
@@ -102,7 +109,9 @@ def compile_gallery(source, dest):
                           ('CALIBRATE','lab'),('VERIFY','lab'),('INSPECT','bench')]:
         begin('LESSON_'+name)
         im=Image.new('L',(320,82),4)
-        im.paste(crop(roomname,181,78),(2,2));d=ImageDraw.Draw(im)
+        if roomname=='bench': im.paste(crop(roomname,181,78),(2,2))
+        else:resting_panel(im,'office' if name=='VERIFY' else roomname,184,75,3)
+        d=ImageDraw.Draw(im)
         d.rectangle((186,3,317,78),fill=0,outline=15)
         if name in ('INSPECT','REPAIR'):
             for j in range(3):
@@ -132,8 +141,7 @@ def compile_gallery(source, dest):
             label='COMPARE TO THE LIMIT'
         lettering(im,(194,58),label,1,SMALL)
         tile(0,63,border(im))
-        if roomname in ('lab','air'):
-            tile(130,117,ripple(im,130,54))
+
     for name,roomname in [('REWARD','bandstand'),('REVIEW','office')]:
         begin(name)
         im=crop(roomname,320,93,(.5,.05))
@@ -194,7 +202,8 @@ def compile_gallery(source, dest):
     tile(24,127,p,1)
     for name,art in [('ADJUST','air'),('CALIBRATE','lab')]:
         begin(name)
-        im=Image.new('L',(320,55),4);im.paste(crop(art,150,55,(.5,.18)),(0,0))
+        im=Image.new('L',(320,55),4)
+        resting_panel(im,art,150,50,2)
         d=ImageDraw.Draw(im);d.rounded_rectangle((154,3,316,51),radius=5,outline=15,fill=0)
         lettering(im,(162,11),'BLOWER CAPACITY' if name=='ADJUST' else 'REFERENCE / PANEL',1)
         tile(0,59,border(im))

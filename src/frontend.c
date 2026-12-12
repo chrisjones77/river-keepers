@@ -228,6 +228,9 @@ static void render(void){render_full();}
 static void complete_action(int a)
 {
  if(!game_action(&plant,a))return;
+#ifdef PLANT_ICON2
+ if(station==3)crew_react(2,4);
+#endif
  sound_action(a);
  if(a==DOCUMENT)voice_request(25,1);
  sprintf(notice,"%s: done",actions[a].name);
@@ -237,6 +240,9 @@ static void request_action(int a)
 {
  const char *why=game_reason(&plant,a);
  if(why){
+#ifdef PLANT_ICON2
+  if(station==3)crew_react(2,5);
+#endif
   notice_error=1;
   if(a==REPAIR && (!plant.inspected||plant.condition>=80))why="Look first. Repair only a loose mount.";
   else if(a==CALIBRATE && (!plant.sampled||!plant.bias))why="Sample first. Match only a wrong gauge.";
@@ -457,6 +463,9 @@ int main(int argc, char **argv)
  printf("SPEECH chip=%d enabled=%d clips=%u faults=%u bank=%d\n",voice_present,voice_enabled,voice_played,voice_faults,voice_fd>=0);
  printf("SPEECH gap_ms=%ld failed_mask=%lu\n",voice_max_gap,voice_failed_mask);
  printf("SOUND enabled=%d cues=%u\n", sound_enabled, sound_cues);
+#ifdef PLANT_ICON2
+ printf("PLAYERS lab=%u air=%u office=%u\n",player_seen[0],player_seen[1],player_seen[2]);
+#endif
  printf("LEARNING grade=%s won=%u retries=%u pending=%d\n",level?"6-8":"4-5",challenges_won,challenge_misses,challenge);
  printf("SCORE voices=%u moods=%u transitions=%u\n",music_voices_seen,music_moods_seen,music_transitions);
  printf("TITLE frames=%lu\n",title_frames);

@@ -110,10 +110,61 @@ static void gallery_present(int id){
  }else graphics_damage(0,0,320,240);
  qnx_present();
 }
+/* Pose 0 is a resting downbeat. Poses 4 and 5 are the cheer and double take. */
+static int player_last=-1;
+static unsigned player_seen[3],player_missing;
+static int player_id(int id){
+ if(id==G_LAB || id==G_AIR || id==G_OFFICE)return id-G_LAB;
+ if(id==G_ADJUST || id==G_LESSON_ADJUST)return 1;
+ if(id==G_VERIFY || id==G_LESSON_VERIFY || id==G_REVIEW || id==G_REWARD)return 2;
+ if(id==G_SAMPLE || id==G_SAMPLE_HARD || id==G_CALIBRATE ||
+    id==G_LESSON_CALIBRATE || id==G_LESSON_SAMPLE)return 0;
+ return -1;
+}
+static void player_paint(int who,int id,int pose){
+ static char *file[3]={"/plant/bandlab","/plant/bandair","/plant/bandoffice"};
+ FILE *fp;unsigned segment,*r=player_layout[who];
+ int x=2,y=167;
+ if(player_loaded!=who){
+  if(!art_segment || !title_segment || (player_missing&(1U<<who)))return;
+  fp=fopen(file[who],"r");if(!fp){player_missing|=1U<<who;return;}
+  /* These two stages are off screen. Keep the map and audio banks resident. */
+  player_loaded=-1;player_dirty=3;
+  if(!art_read_stream(fp,art_segment,r[4]/2) ||
+     !art_read_stream(fp,title_segment,r[5]-r[4]/2)){player_missing|=1U<<who;fclose(fp);return;}
+  fclose(fp);
+  player_loaded=who;
+ }
+ player_seen[who]|=1U<<pose;
+ segment=pose<3?art_segment:title_segment;
+ if(page==6){art_patch(segment,0,r[0],r[1],r[2],r[3],pose%3);return;}
+ if(page==10 || id==G_ADJUST || id==G_CALIBRATE){
+  /* Centre a life-size cut of the performance between the lesson and its diagram. */
+  unsigned offset=(unsigned)(r[2]/2)*(r[3]*(pose%3)+12);
+  int lesson=page==10;
+  x=((lesson?184:150)-r[2])/2;
+  art_patch(segment,offset,x&~1,lesson?66:61,r[2],lesson?75:50,0);
+  return;
+ }
+ else if(id==G_VERIFY){x=276;y=94;}
+ else if(page==5){x=2;y=93;}
+
+ art_patch(title_segment,r[4]/2,x,y,44,34,pose);
+}
 static void render(void){
- int id,entry,full,phase,move_cursor,animate,state[20];
+ int id,entry,full,phase,move_cursor,animate,state[20],who,pose,reaction;
+ if(page==0 && (player_dirty&2)){
+  if(!art_read_into("/plant/titleart",title_segment,TITLE_BYTES)){free_segment(title_segment);title_segment=0;}
+  player_dirty&=~2;player_loaded=-1;
+ }
  if((page==0 && title_segment)||(page==2 && map_segment)){art_tour();return;}
- if(art_segment && ((page==6 && station==0)||(page==9 && challenge==INSPECT))){art_render();return;}
+ if(art_segment && ((page==6 && station==0)||(page==9 && challenge==INSPECT))){
+  if(player_dirty&1){
+   if(!art_read_into("/plant/pumpart",art_segment,ART_BYTES)){free_segment(art_segment);art_segment=0;}
+   player_dirty&=~1;player_loaded=-1;
+  }
+  if(art_segment){art_render();return;}
+ }
  id=gallery_view();
  entry=art_page!=32+page || id!=gallery_last;
  if(entry){gallery_last=id;gallery_current=id>=0?gallery_open(id):0;}
@@ -123,7 +174,14 @@ static void render(void){
  state[11]=voice_enabled;state[12]=sound_enabled;state[13]=motion;state[14]=badges;
  state[15]=revealed;state[16]=station;state[17]=plant.ended;state[18]=plant.verified;state[19]=title_jam;
  full=entry || memcmp(state,gallery_state,sizeof(state)) || strcmp(notice,gallery_notice) || strcmp(task_hint,gallery_hint);
- phase=motion?anim%4:0;animate=phase!=gallery_phase;
+ phase=motion?anim%4:0;who=player_id(id);
+ pose=motion && music_enabled && sound_enabled && music_sounding?(music_step&3):0;
+ reaction=0;
+ if(page==10)reaction=id==G_LESSON_VERIFY && !plant.verified?5:4;
+ else if(page==5)reaction=id==G_REVIEW?5:4;
+ else if(crew_actor==who && crew_event && (unsigned)((unsigned)get_ticks()-crew_at)<48)reaction=crew_event;
+ if(reaction && (!motion || pose!=3))pose=reaction;
+ animate=phase!=gallery_phase || (who>=0 && pose!=player_last);
  move_cursor=pointer_x!=art_old_x || pointer_y!=art_old_y;
  if(!full && !move_cursor && !animate)return;
  if(!entry)art_cursor_restore();
@@ -135,5 +193,8 @@ static void render(void){
   memcpy(gallery_state,state,sizeof(state));strcpy(gallery_notice,notice);strcpy(gallery_hint,task_hint);
   ++render_full_frames;
  }else if(animate && id>=0)gallery_paint(id,phase,0);
+ if(gallery_current && who>=0 && (full || animate)){
+  player_paint(who,id,pose);player_last=pose;
+ }
  art_cursor_draw();art_page=32+page;gallery_phase=phase;render_pointer_priority=0;
 }

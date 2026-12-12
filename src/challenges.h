@@ -3,6 +3,11 @@ static int pointer_x=160,pointer_y=120;
 static int challenge=-1,stage,revealed,carrying,level;
 static int slider_value,lesson_action;
 static unsigned challenges_won,challenge_misses;
+#ifdef PLANT_ICON2
+static unsigned crew_at;
+static int crew_event,crew_actor;
+static void crew_react(int who,int pose){crew_actor=who;crew_event=pose;crew_at=(unsigned)get_ticks();}
+#endif
 static char task_hint[56];
 static const char *lesson_a,*lesson_b;
 static void complete_action(int a);
@@ -21,6 +26,11 @@ static void button(int x,int y,int w,const char *text)
 }
 static void miss(const char *hint)
 {
+#ifdef PLANT_ICON2
+ if(challenge==ADJUST)crew_react(1,5);
+ else if(challenge==VERIFY)crew_react(2,5);
+ else if(challenge==SAMPLE || challenge==CALIBRATE)crew_react(0,5);
+#endif
  ++challenge_misses;strcpy(task_hint,hint);sound_effect(2);
  if(challenge>=INSPECT && challenge<=VERIFY)voice_request(18+challenge-INSPECT,0);
 }
@@ -60,6 +70,9 @@ static void challenge_motion(int oldx,int oldy)
 }
 static void begin_challenge(int a)
 {
+#ifdef PLANT_ICON2
+ crew_event=0;
+#endif
  challenge=a;stage=revealed=carrying=0;slider_value=0;
  page=9;notice_error=0;
  strcpy(task_hint,"Take your time. Click MAP to leave.");

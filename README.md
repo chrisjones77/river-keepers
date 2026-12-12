@@ -9,8 +9,12 @@ ICON1 plays the one-bit band with synthesized voices. The native ICON2 build use
 320×240 16-colour display and on-screen dialogue. The beaver picks on the title
 screen, the station buildings are clickable on the illustrated map, and Quack
 helps you check three pump mounts for a wobble. At the pump station, bass rings
-under banjo rolls and mandolin chops, and Quack answers with sampled calls. The
-lab, blower house and shift office each have their own illustrated room and picked tune. Carry a sample through Ribbit’s lab, match Oxy’s blower capacity to the load, and give Post-Bot the evidence for the next shift. Turn music off to hear
+under banjo rolls and mandolin chops, and Quack answers with sampled calls.
+Ribbit shakes sample bottles, Oxy works a concertina, and Post-Bot scrapes a
+washboard with a stamp. Each plays along with the station tune and reacts to
+trackball hits and misses. Carry a sample through Ribbit’s lab, match Oxy’s
+blower capacity to the load, and give Post-Bot the evidence for the next shift.
+Turn music off to hear
 the short brushed chords used for action feedback outside the pump. Both
 executables use the same missions, characters and trackball challenges.
 

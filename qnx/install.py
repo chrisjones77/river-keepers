@@ -22,7 +22,7 @@ run('put','fd',str(root/'qnx/run'),'/run','--text')
 run('put','fd',str(build/'voices'),'/voices')
 run('put','fd',str(build/'songs'),'/songs')
 if a.target=='icon2':
- for name in ('pumpart','titleart','mapart'):
+ for name in ('pumpart','titleart','mapart','bandlab','bandair','bandoffice'):
   run('put','fd',str(build/name),'/'+name)
   run('run','--timeout','30','copy 2:/'+name+' /plant/'+name)
  run('put','fd',str(build/'pumpband'),'/pumpband')

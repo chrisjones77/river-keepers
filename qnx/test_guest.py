@@ -55,6 +55,10 @@ def check_view(name):
  for dy in range(2,h-1,3):
   for dx in range(2,w-1,3):
    idx=(data[(dy*w+dx)//2]>>(4*(dx%2)))&15
+   # Active musicians cover these backing rectangles with independent cels.
+   if name in ('LAB','AIR','OFFICE') and 48<=dx<232:continue
+   if name.startswith('LESSON_') and name not in ('LESSON_INSPECT','LESSON_REPAIR') and dx<184:continue
+   if name in ('ADJUST','CALIBRATE') and dx<151:continue
    if idx not in (0,4,8,12) and (name not in ('HELP','AUDIT','INCIDENT','TREND','COSTS') or dy>18):
     samples.append(((2*(x+dx),2*(y+dy)),inks[idx]))
  assert len(samples)>12,name
@@ -136,6 +140,11 @@ if a.target=='icon2':
  receipt=cmd('run','cat '+receipt_file)
  cmd('run','rm '+receipt_file)
 else:receipt=cmd('screen','1')
+if a.gallery:
+ players=re.search(r'PLAYERS lab=(\d+) air=(\d+) office=(\d+)',receipt)
+ assert players, 'missing crew animation receipt'
+ lab,air,office=map(int,players.groups())
+ assert lab & 16 and office & 16 and (a.scenario==0 or air & 16), 'missing crew reaction'
 if a.target=='icon2':
  band=re.search(r'PUMP cells=(\d+) reactions=(\d+)',receipt)
  assert band and min(map(int,band.groups()))>0,'pump phrases or Quack reactions missing'

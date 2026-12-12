@@ -1,5 +1,8 @@
 #include "pump_layout.h"
 #include "gallery_index.h"
+#include "player_layout.h"
+static int player_dirty;
+static int player_loaded=-1;
 /* Reuse fixed-capacity segments so visiting a large page after a small one
  * cannot fail because the heap has been split into differently sized holes. */
 static unsigned gallery_seg[2];
@@ -44,15 +47,19 @@ static void qnx_present(void){
  if(graphics_dirty_count)++qnx_presents;
  graphics_damage_reset();
 }
-static int art_read_into(char *path,unsigned seg,unsigned size){
- FILE *fp;unsigned char buf[1024];unsigned off,n;
- fp=fopen(path,"r");if(!fp)return 0;
+static int art_read_stream(FILE *fp,unsigned seg,unsigned size){
+ unsigned char buf[1024];unsigned off,n;
  for(off=0;off<size;off+=n){
   n=size-off;if(n>sizeof(buf))n=sizeof(buf);
   if(fread(buf,1,n,fp)!=n)break;
   memxcpy(seg,off,my_ds(),buf,n);
  }
- fclose(fp);return off==size;
+ return off==size;
+}
+static int art_read_into(char *path,unsigned seg,unsigned size){
+ FILE *fp;int ok;
+ fp=fopen(path,"r");if(!fp)return 0;
+ ok=art_read_stream(fp,seg,size);fclose(fp);return ok;
 }
 static unsigned art_read(char *path,unsigned size){
  unsigned seg=alloc_segment((size+15)/16);
@@ -65,7 +72,8 @@ static void art_load(void){
  map_segment=art_read("/plant/mapart",MAP_BYTES);
 }
 static void gfx_exit(void){
- int i;for(i=0;i<2;++i)if(gallery_seg[i]){free_segment(gallery_seg[i]);gallery_seg[i]=0;}
+ int i;
+ for(i=0;i<2;++i)if(gallery_seg[i]){free_segment(gallery_seg[i]);gallery_seg[i]=0;}
  if(title_segment){free_segment(title_segment);title_segment=0;}
  if(map_segment){free_segment(map_segment);map_segment=0;}
  if(art_segment){free_segment(art_segment);art_segment=0;}

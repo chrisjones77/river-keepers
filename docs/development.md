@@ -186,3 +186,20 @@ to measure those scenes.
 ICON2 writes to `build/qnx-icon2`. Each build installs as `/plant/plant`
 on its own development disk. Supply `SOCKET=/path/to/socket` to make and
 `--socket /path/to/socket` to the install and test scripts for custom guests.
+
+## Capture the ICON2 station musicians
+
+With a logged-in ICON2 and the game closed, run
+
+```sh
+python3 qnx/demo_players.py --socket /tmp/river-keepers-icon2.sock --output build/crew-demo
+```
+
+The script plays the gauge mission, saves short framebuffer recordings and
+matching DAC audio tracks, checks all six poses per character, and assembles
+`River-Keepers-Station-Band.mp4` in the output directory. It requires
+FFmpeg and the ICON2 build assets. The video timings are in `clips.json`.
+The room poses follow the audio task’s quarter-second score steps. Press **M**
+to freeze motion or **T** to stop the tune. Challenge outcomes still have a
+distinct pose when motion is off. During performances the crew borrows the
+title and pump art segments. The renderer reloads their scenery on return.
