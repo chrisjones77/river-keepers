@@ -1,14 +1,17 @@
 # River Keepers
 
-A ridiculous, musical water-treatment mystery for the **original ICON (ICON1)**,
+A ridiculous, musical water-treatment mystery for the **ICON and ICON2**,
 written in C and running natively on historical QNX 2. Roll the trackball between
 stations, help expressive characters solve problems, and keep the river flowing
-while a one-bit bluegrass band and synthetic scat singers accompany you.
+to the station’s bluegrass score.
 
-This repository preserves the current ICON1 singing edition. It does not port
-the game to ICON2. The original development folder and disk images remain separate.
+ICON1 plays the one-bit band with synthesized voices. The native ICON2 build uses a
+320×240 16-colour display, sampled plucked strings and on-screen dialogue. Both
+executables use the same missions, characters and trackball challenges.
 
 ![River Keepers title running in the ICON1 emulator](docs/media/icon1-title.png)
+
+![Pump station in the native 16-colour ICON2 build](docs/media/icon2-pump.png)
 
 ## Pick it up with a coding agent
 
@@ -19,7 +22,7 @@ optional; this repository contains its own build directions.
 
 ```text
 Use $icon-qnx-native-c to work on this River Keepers checkout.
-Read AGENTS.md and docs/development.md. Preserve its current ICON1 target,
+Read AGENTS.md and docs/development.md. Select the intended hardware target,
 run the host checks, and explain any missing native-development dependencies
 before making gameplay changes.
 ```
@@ -62,6 +65,8 @@ These exercise the shared game logic, frontend and renderer. They do **not** run
 QNX. A text-only host preview is available with `./build/plant 0 1` after `make`.
 The `check-elks-ui` name identifies a historical shared-frontend test with mocked
 hardware; it does not require an ELKS installation.
+
+For the ICON2 edition, follow the [ICON2 build and play directions](docs/development.md#build-and-play-on-icon2).
 
 ## Build and play on ICON1
 

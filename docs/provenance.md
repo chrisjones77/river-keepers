@@ -1,8 +1,8 @@
 # Extraction and verification
 
 River Keepers was developed as `icon/wrbg-plant` in an icon-emu working tree.
-This standalone repository preserves its current **ICON1 native QNX singing
-edition**, without changing gameplay or introducing an ICON2 port.
+The initial standalone import preserved the **ICON1 native QNX singing edition**.
+The ICON2 adapter was added after that import.
 
 `import-manifest.json` records SHA-256 hashes of imported gameplay, adapters and
 runtime assets. They matched the source folder at extraction. The standalone
@@ -16,8 +16,7 @@ folder on a clean checkout, use an independent default socket, and pin the
 optional recorder's external emulator dependency. Historical machine-specific
 packaging scripts and prepared binaries/images were not imported. External TTS
 source/data are linked rather than bundled; existing derived voice assets and
-required notices are retained. The shared source includes legacy adapters, but
-only the ICON1 native QNX build is the supported guest target here.
+required notices are retained. The shared source also includes legacy adapters.
 
 ## Checks performed on the standalone copy
 
@@ -40,10 +39,25 @@ joins. The combined raw audio had occasional over-range peaks; recording gain
 was reduced for its encoded demo. No physical-hardware or separate human
 listening acceptance is claimed.
 
-The two images in `media/` are unchanged frames from that earlier actual-emulator
+The two ICON1 images in `media/` are unchanged frames from that earlier actual-emulator
 recording: title/Beaver at 14 seconds and pump/Quack at 40 seconds. They illustrate
 this imported edition, not a new run after extraction.
 
 Original disk images, compiled executables, full recordings and the original
 working folder remain outside this repository. No original source or media was
 moved or deleted by the extraction.
+
+## Pump mission on both native targets
+
+Both Make targets were compiled with Quantum C and played through the grade
+4–5 Pump Room Hum mission on separate copies of the QNX 2.05b / SSW 4.10.05
+disk. The ICON2 booted as a network Video workstation on node 24 with
+`ws2_high_boot`. Its emulator used revision `ad760e3` with the two ACTION
+key mappings documented in the development guide.
+
+Both guest receipts reported four challenge wins, two retries, a verified
+handoff, zero input overflow and clean input/audio task joins. ICON1 used its
+speech worker. ICON2 used captions and the sampled pluck. The ICON2 pump
+screenshot had 16 distinct colours; its captured WAV contained varying signed
+samples. The test ran in emulation. Release 5.00 and physical machines have
+separate verification requirements.

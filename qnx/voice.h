@@ -18,8 +18,10 @@ static void voice_stop(void){
 }
 static void voice_init(void){
  if(!qnx_audio_owner)return;
+#ifndef PLANT_ICON2
  voice_admin=speech_tid(19);voice_present=voice_admin>0;
  voice_file=fopen("/plant/voices","r");voice_fd=voice_file?1:-1;singing_init();
+#endif
 }
 static void voice_update(void){
  unsigned n,i,at;int completed;long now,gap,elapsed;

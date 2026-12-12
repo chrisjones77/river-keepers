@@ -1,6 +1,6 @@
 # Playing River Keepers
 
-Run `sh /plant/run` on the prepared original-ICON workstation. Roll the trackball
+Run `sh /plant/run` on the prepared ICON1 or ICON2 workstation. Roll the trackball
 to a building or tool and press ACTION. Right ACTION returns to the map. Start
 with the title screen's grade setting: grade 4–5 has more generous targets;
 grade 6–8 offers the more demanding interactions.

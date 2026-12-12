@@ -5,7 +5,9 @@ Uses a fresh scratch floppy. Does not touch the original host disk image.
 """
 import argparse,pathlib,subprocess
 root=pathlib.Path(__file__).resolve().parents[1];build=root/'build/qnx'
-p=argparse.ArgumentParser();p.add_argument('--socket',default='/tmp/river-keepers.sock');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');a=p.parse_args()
+a.socket=a.socket or ('/tmp/river-keepers.sock' if a.target=='icon1' else '/tmp/river-keepers-icon2.sock')
+if a.target=='icon2':build=root/'build/qnx-icon2'
 ci=[find_tool('icon-ci'),'--socket',a.socket]
 def run(*args):
  s=subprocess.check_output(ci+list(args),text=True);print(s,end='');return s

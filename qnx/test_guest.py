@@ -5,10 +5,15 @@ No in-game state injection. Requires a logged-in workstation, slot 1.
 """
 import subprocess,pathlib,argparse,json,re
 root=pathlib.Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--socket',default='/tmp/river-keepers.sock');p.add_argument('--grade',type=int,default=0);p.add_argument('--scenario',type=int,default=0);p.add_argument('--rapid',action='store_true');p.add_argument('--output',default='build/qnx-rtos/evidence');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--grade',type=int,default=0);p.add_argument('--scenario',type=int,default=0);p.add_argument('--rapid',action='store_true');p.add_argument('--output',default='build/qnx-rtos/evidence');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');a=p.parse_args()
+a.socket=a.socket or ('/tmp/river-keepers.sock' if a.target=='icon1' else '/tmp/river-keepers-icon2.sock')
 out=root/a.output;out.mkdir(exist_ok=True,parents=True)
 ci=[find_tool('icon-ci'),'--socket',a.socket]
-def cmd(*s):return subprocess.check_output(ci+list(s),text=True)
+def cmd(*s):
+ if a.target=='icon2' and s[0] in ('type','mouse','click','screenshot'):
+  if s[0]=='click':s=('icon2-key','0','49')
+  else:s=('icon2-'+s[0],'0',*s[2:])
+ return subprocess.check_output(ci+list(s),text=True)
 def idle(t=1):cmd('idle',str(t))
 def key(s):cmd('type','1',s);idle(2.5)
 x,y=160,120
@@ -21,7 +26,13 @@ def shot(name):cmd('screenshot','1',str(out/(f'g{a.grade}-s{a.scenario}-{name}.p
 def station(n,tool):
  key('2');click(45+n*76,90);shot('station'+str(n));click(44+tool*77,185)
 def lesson():click(160,195)
-cmd('type','1','sh /plant/run\\r');idle(7)
+if a.target=='icon2':
+ import secrets
+ receipt_file='/tmp/rk'+secrets.token_hex(4)
+ cmd('type','1','stty -edit -echo\\r');idle(1)
+ cmd('icon2-audio','0','start')
+ cmd('type','1',f'/plant/plant >{receipt_file}\\r');idle(8)
+else:cmd('type','1','sh /plant/run\\r');idle(7)
 if a.grade:click(270,215)
 click(160,215)
 for i in range(a.scenario):key('n')
@@ -58,7 +69,13 @@ station(3,2) # document
 click(275,185) # finish
 shot('reward')
 key('q');idle(2)
-receipt=cmd('screen','1');receipt='TASKS '+receipt.rsplit('TASKS ',1)[-1];(out/f'g{a.grade}-s{a.scenario}{"-rapid" if a.rapid else ""}-receipt.txt').write_text(receipt)
+if a.target=='icon2':
+ cmd('icon2-audio','0','save',str(out/'pump.wav'))
+ cmd('type','1','stty +edit +echo\\r');idle(1)
+ receipt=cmd('run','cat '+receipt_file)
+ cmd('run','rm '+receipt_file)
+else:receipt=cmd('screen','1')
+receipt='TASKS '+receipt.rsplit('TASKS ',1)[-1];(out/f'g{a.grade}-s{a.scenario}{"-rapid" if a.rapid else ""}-receipt.txt').write_text(receipt)
 print(receipt,flush=True)
 assert 'TASKS started=2 joined=2 faults=0' in receipt,'task lifecycle failed'
 assert 'overflow=0' in receipt,'input overflow'
@@ -67,4 +84,16 @@ assert 'faults=0' in receipt,'speech fault'
 assert f'grade={"6-8" if a.grade else "4-5"}' in receipt
 assert 'pending=-1' in receipt
 assert re.search(r'retries=[1-9]',receipt),'negative cases were not exercised'
+if a.target=='icon2':
+ import array,wave
+ screenshot=out/f'g{a.grade}-s{a.scenario}-station0.ppm'
+ header,dimensions,maximum,pixels=screenshot.read_bytes().split(b'\n',3)
+ assert header==b'P6' and maximum==b'255' and len(pixels)==640*480*3,'invalid ICON2 capture'
+ colours=set(zip(pixels[::3],pixels[1::3],pixels[2::3]))
+ assert len(colours)==16,f'pump station rendered {len(colours)} colours'
+ with wave.open(str(out/'pump.wav'),'rb') as sound:
+  assert sound.getsampwidth()==2 and sound.getnchannels()==1
+  samples=array.array('h',sound.readframes(sound.getnframes()))
+ assert len(set(samples))>100 and min(samples)<0<max(samples),'missing sampled audio'
+ print(f'ICON2 pump: {len(colours)} colours, audio range {min(samples)} to {max(samples)}')
 print('PASS native QNX mission and retry gates',flush=True)

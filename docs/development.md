@@ -3,8 +3,7 @@
 New here? The [ICON QNX Native C skill](https://github.com/chrisjones77/skills/tree/main/icon-qnx-native-c)
 provides historical toolchain, native task, graphics and audio guidance. Follow
 its README to install it in your agent, then invoke `$icon-qnx-native-c` in this
-checkout. Choose the original ICON1 path; ICON2 is outside this repository's
-current target. Skill installation is optional and does not install the tools.
+checkout. Select the hardware target you intend to run. Skill installation is optional and does not install the tools.
 
 ## External tools and media
 
@@ -98,3 +97,43 @@ Its event script assumes the prepared game is at `/plant/run`. Review it for you
 guest before use. It outputs actual emulated video, raw speaker/speech audio and
 capture metadata. Check combined audio levels before muxing/encoding; disclose
 any gain adjustment. Generated recordings remain local/ignored by default.
+
+## Build and play on ICON2
+
+Use a private copy of a Quantum C development fileserver disk with
+`/config/boot_config` serving `/boot/ws2_high_boot` for boot type 16.
+On emulator revision `ad760e3`, the generated keyboard table for the 4.10
+kernel omits the two ACTION keys. In a separate checkout of icon-emu at that
+revision, apply the supplied two-key mapping and build the emulator:
+
+```sh
+git apply /path/to/river-keepers/qnx/icon2/action-buttons.patch
+cargo build --release -p icon-cli --bins
+```
+
+Use this build's `target/release/icon-cli` to start the server. The change
+maps physical button presses into guest console characters. Trackball
+movement, hit testing and the challenge itself execute in the guest.
+Start the 1 MiB fileserver as above on `/tmp/river-keepers-icon2.sock`.
+Power and log in to fileserver slot 0. On that socket run
+`icon2 0 on 24 video`, `idle 100`, then use `icon2-type 0` to log in
+at the workstation. The ICON2 and fileserver have independent slot numbering.
+
+With the Python requirements installed, run:
+
+```sh
+make icon2
+python3 qnx/install.py --target icon2
+python3 qnx/test_guest.py --target icon2 --output build/icon2/evidence
+```
+
+For manual play, enter `sh /plant/run` at the ICON2 workstation.
+Use a dedicated text console with the DAC and DMA0 idle. The audio task
+plays a finite signed PCM pluck for the bass, chop and roll notes. Dialogue
+uses captions on this target. The renderer expands dirty sprite rows into
+packed 4-bit pixels on a separately allocated display page.
+
+`make icon1` keeps the original compiler output in `build/qnx`.
+ICON2 writes to `build/qnx-icon2`. Each build installs as `/plant/plant`
+on its own development disk. Supply `SOCKET=/path/to/socket` to make and
+`--socket /path/to/socket` to the install and test scripts for custom guests.

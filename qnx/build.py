@@ -2,7 +2,9 @@
 from cli_tools import find_tool
 import pathlib,json,subprocess,argparse,hashlib
 root=pathlib.Path(__file__).resolve().parents[1]; build=root/'build/qnx'
-p=argparse.ArgumentParser();p.add_argument('--socket',default='/tmp/river-keepers.sock');p.add_argument('--skip',type=int,default=0);p.add_argument('--incremental',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--skip',type=int,default=0);p.add_argument('--incremental',action='store_true');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');a=p.parse_args()
+a.socket=a.socket or ('/tmp/river-keepers.sock' if a.target=='icon1' else '/tmp/river-keepers-icon2.sock')
+if a.target=='icon2':build=root/'build/qnx-icon2'
 ci=[find_tool('icon-ci'),'--socket',a.socket]
 def run(*args):
  s=subprocess.check_output(ci+list(args),text=True);print(s,flush=True);return s
