@@ -33,11 +33,23 @@ static int sample_lane(int x,int y)
   (x>=215-r && x<=215+r && y>=80-r && y<=120+r) ||
   (x>=215-r && x<=279+r && y>=120-r && y<=120+r);
 }
+static int inspect_x(int i){
+#ifdef PLANT_ICON2
+ if(art_segment)return 124+72*i;
+#endif
+ return 80+i*80;
+}
+static int inspect_y(void){
+#ifdef PLANT_ICON2
+ if(art_segment)return 152;
+#endif
+ return 103;
+}
 static void challenge_motion(int oldx,int oldy)
 {
  int i,x,y,n,dx,dy,r=level?13:20;
  if(challenge==INSPECT){
-  for(i=0;i<3;++i)if(near_point(80+i*80,103,r))revealed|=1<<i;
+  for(i=0;i<3;++i)if(near_point(inspect_x(i),inspect_y(),r))revealed|=1<<i;
  }
  if(challenge!=SAMPLE || !carrying)return;
  dx=pointer_x-oldx;dy=pointer_y-oldy;n=abs(dx)>abs(dy)?abs(dx):abs(dy);
@@ -88,7 +100,7 @@ static void challenge_click(void)
  int i,target,r=level?9:15;
  if(challenge==INSPECT){
   if(revealed!=7){miss("Move the lens over all three bolts first.");return;}
-  if(plant.condition<80 && near_point(160,103,r)){win_challenge();return;}
+  if(plant.condition<80 && near_point(inspect_x(1),inspect_y(),r)){win_challenge();return;}
   if(plant.condition>=80 && in_rect(112,164,96,18)){win_challenge();return;}
   miss("Which bolt is loose? If none, click ALL OK.");
  }else if(challenge==SAMPLE){

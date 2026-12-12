@@ -162,6 +162,7 @@ static int platform_start(void) {
  if(gfx_init(0)<0)return -1;
 #ifdef PLANT_ICON2
  if(!pump_load()){gfx_exit();return -1;}
+ art_load();
 #endif
  qnx_input_tid=fork();
  if(qnx_input_tid==0)input_task();

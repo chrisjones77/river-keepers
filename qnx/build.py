@@ -22,7 +22,7 @@ header_hash=hashof(build/'shared.h')
 for n in units[a.skip:]:
  if a.incremental and previous.get('header')==header_hash and previous.get(n)==hashof(build/n):continue
  s=run('run','--timeout','180','cc /tmp/'+n+' -core');logs.append(s)
- if any(x in s for x in ['error','Error','Fatal','unknown','changed','not supported','This should not happen','unable','Unable','No memory','not found']):raise SystemExit('Compile failed: '+n)
+ if any(x in s for x in ['error','Error','Fatal','unknown','changed','not supported','This should not happen','Out of tree space','unable','Unable','No memory','not found']):raise SystemExit('Compile failed: '+n)
 run('run','--timeout','30','cc /tmp/hw.a -core')
 # cc accepts object files and drives the normal native linker.
 link='cc '+' '.join('/tmp/'+n.replace('.c','.o') for n in units)+' /tmp/hw.o s=4096 c=/tmp/plant'

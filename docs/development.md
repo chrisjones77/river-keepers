@@ -151,8 +151,24 @@ and rests with the tune muted. On a logged-in workstation with the game closed,
 measures 24 trackball movements at the pump. It samples the framebuffer until
 the pointer appears at each new position and reports elapsed guest time.
 
-The renderer expands dirty sprite rows into
-packed 4-bit pixels on a separately allocated display page.
+The ICON2 title, plant map and pump use original indexed PNGs in
+`assets/icon2/`. Pillow runs on the build host. Preparation packs the
+left pixel into the low nibble of each byte and emits three scene banks.
+Each bank fits in a QNX far segment. Installation copies them to
+`/plant/titleart`, `/plant/mapart` and `/plant/pumpart`. If a bank is
+unavailable at launch, its scene uses the original renderer and hitboxes.
+
+The title hand follows the music task's beat. The map has four clickable
+buildings and animated aeration bubbles. At the pump, sweep the pointer
+over all three mounts, then choose the loose bolt or **ALL OK**. Press
+**M** to stop motion. A static mark keeps a revealed loose mount readable.
+
+The native renderer copies the backdrop on scene entry, then blits small
+cached poses directly to the 4-bit display. It saves the pixels beneath
+the cursor and uses precomputed masks for the packed cursor rows. Other
+stations retain the four-ink sprite renderer. Add `--inspect` to
+`qnx/test_cursor_latency.py` to run the 24-move test inside the challenge. Use `--title` or `--map`
+to measure those scenes.
 
 `make icon1` keeps the original compiler output in `build/qnx`.
 ICON2 writes to `build/qnx-icon2`. Each build installs as `/plant/plant`

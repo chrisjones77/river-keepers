@@ -1,3 +1,5 @@
+#include "pump_layout.h"
+static unsigned art_segment,title_segment,map_segment;
 /* The shared sprite cache uses four ink indices. Expand to four banks of
  * four colours at presentation, keeping dirty regions and hitboxes intact. */
 static unsigned old_header, old_mode;
@@ -34,7 +36,28 @@ static void qnx_present(void){
  if(graphics_dirty_count)++qnx_presents;
  graphics_damage_reset();
 }
+static unsigned art_read(char *path,unsigned size){
+ FILE *fp;unsigned char buf[512];unsigned off,n,seg;
+ fp=fopen(path,"r");if(!fp)return 0;
+ seg=alloc_segment((size+15)/16);
+ if(seg){
+  for(off=0;off<size;off+=n){
+   n=size-off;if(n>512)n=512;
+   if(fread(buf,1,n,fp)!=n){free_segment(seg);seg=0;break;}
+   memxcpy(seg,off,my_ds(),buf,n);
+  }
+ }
+ fclose(fp);return seg;
+}
+static void art_load(void){
+ art_segment=art_read("/plant/pumpart",ART_BYTES);
+ title_segment=art_read("/plant/titleart",TITLE_BYTES);
+ map_segment=art_read("/plant/mapart",MAP_BYTES);
+}
 static void gfx_exit(void){
+ if(title_segment){free_segment(title_segment);title_segment=0;}
+ if(map_segment){free_segment(map_segment);map_segment=0;}
+ if(art_segment){free_segment(art_segment);art_segment=0;}
  if(qnx_cache){free_segment(qnx_cache);qnx_cache=0;}
  if(qnx_live){out_word(0xf708,old_header);io_out(0xf700,old_mode&127);free_segment(qnx_page);qnx_live=0;}
 }

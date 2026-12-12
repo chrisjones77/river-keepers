@@ -6,7 +6,9 @@ stations, help expressive characters solve problems, and keep the river flowing
 to the station’s bluegrass score.
 
 ICON1 plays the one-bit band with synthesized voices. The native ICON2 build uses a
-320×240 16-colour display and on-screen dialogue. At the pump station, bass rings
+320×240 16-colour display and on-screen dialogue. The beaver picks on the title
+screen, the station buildings are clickable on the illustrated map, and Quack
+helps you check three pump mounts for a wobble. At the pump station, bass rings
 under banjo rolls and mandolin chops, and Quack answers with sampled calls. The
 lab, blower and office each have their own picked tune. Turn music off to hear
 the short brushed chords used for action feedback outside the pump. Both

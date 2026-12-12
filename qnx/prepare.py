@@ -40,9 +40,11 @@ for name in ['retained.h','scene.h','challenges.h','title.h','title_art.h','blue
  (OUT/name).write_text((ROOT/'src'/name).read_text())
 for name in ['platform.h','voice.h','sound.h','tasks.h','band.h','singing.h','singing_index.h','speech_worker.h']:(OUT/name).write_text((ROOT/'qnx'/name).read_text())
 if target=='icon2':
+ from icon2.pump_art import compile_art
+ compile_art(ROOT/'assets/icon2/quack-pump.png',OUT)
  from icon2.pump_score import write_bank
  write_bank(OUT/'pumpband')
- for name in ('audio2.h','video2.h'):
+ for name in ('audio2.h','video2.h','pump_scene.h'):
   (OUT/name).write_bytes((ROOT/'qnx/icon2'/name).read_bytes())
 units=['game.c','handoff.c','trends.c','scenario_pump.c','scenario_freshet.c','scenario_instrument.c','icon_graphics.c']
 (OUT/'all.c').write_text('#define PLANT_GUEST_BUILD 1\n'+''.join('#include "'+str(ROOT/'src'/n)+'"\n' for n in units)+'#include "frontend.c"\n')

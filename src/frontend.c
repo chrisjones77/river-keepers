@@ -255,7 +255,11 @@ static int pointer_click(void)
   if(in_rect(110,207,102,16)){page=2;sound_effect(0);}
   else if(in_rect(10,207,72,16))return '1';
   else if(in_rect(230,207,80,16))level=!level;
-  else if(in_rect(30,108,110,95)){title_jam=(title_jam+1)%4;voice_request(26,0);}
+  else if(
+#ifdef PLANT_ICON2
+   title_segment?in_rect(140,65,140,138):
+#endif
+   in_rect(30,108,110,95)){title_jam=(title_jam+1)%4;voice_request(26,0);}
   return 0;
  }
  if(pointer_y>=220){
@@ -277,6 +281,11 @@ static int pointer_click(void)
   return 'l';
  }
  if(page==2){
+#ifdef PLANT_ICON2
+  if(map_segment){
+   i=art_map_target();if(i>=0){station=i;tool=0;page=6;sound_effect(1);}
+  }else
+#endif
   if(pointer_y>=48&&pointer_y<=139){
    for(i=0;i<4;++i)if(pointer_x>=12+i*76&&pointer_x<80+i*76){station=i;tool=0;page=6;sound_effect(1);break;}
   }

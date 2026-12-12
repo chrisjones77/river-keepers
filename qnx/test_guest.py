@@ -42,7 +42,9 @@ def move(nx,ny,delay=2.5):
 def click(nx,ny):move(nx,ny);cmd('click','1');idle(2.5)
 def shot(name):cmd('screenshot','1',str(out/(f'g{a.grade}-s{a.scenario}-{name}.ppm')))
 def station(n,tool):
- key('2');click(45+n*76,90);shot('station'+str(n));click(44+tool*77,185)
+ key('2')
+ location=((64,70),(62,142),(223,64),(243,142))[n] if a.target=='icon2' else (45+n*76,90)
+ click(*location);shot('station'+str(n));click(44+tool*77,185)
 def lesson():click(160,195)
 if a.target=='icon2':
  import secrets
@@ -53,6 +55,7 @@ if a.target=='icon2':
  # Give the segmented PCM bank time to load. Drain capture during startup.
  cmd('type','1',f'/plant/plant >{receipt_file}\\r');idle(8);idle(7)
 else:cmd('type','1','sh /plant/run\\r');idle(7)
+if a.target=='icon2':idle(5)
 if a.music_off:key('t')
 if a.grade:click(270,215)
 click(160,215)
@@ -60,10 +63,11 @@ for i in range(a.scenario):key('n')
 print('Testing grade',a.grade,'scenario',a.scenario,flush=True)
 station(0,0)
 # Deliberate early guess must fail without granting an inspection.
-click(160,103)
-for xx in (80,160,240):move(xx,103,0.15 if a.rapid else 2.5)
+bolts,ybolt=((124,196,268),152) if a.target=="icon2" else ((80,160,240),103)
+click(bolts[1],ybolt)
+for xx in bolts:move(xx,ybolt,0.15 if a.rapid else 2.5)
 shot('inspect')
-click(160,103 if a.scenario==0 else 172);lesson()
+click(bolts[1] if a.scenario==0 else 160,ybolt if a.scenario==0 else 172);lesson()
 print('inspection completed',flush=True)
 station(1,0)
 # A direct crossing must reject the contaminated sample, then retry cleanly.
@@ -116,6 +120,18 @@ if a.target=='icon2':
  assert header==b'P6' and maximum==b'255' and len(pixels)==640*480*3,'invalid ICON2 capture'
  colours=set(zip(pixels[::3],pixels[1::3],pixels[2::3]))
  assert len(colours)==16,f'pump station rendered {len(colours)} colours'
+ # Compare the static scenery in the real framebuffer with the packed guest asset.
+ bank=(root/'build/qnx-icon2/pumpart').read_bytes()
+ palette=(0x3100,0xefa0,0x4cf0,0x9d30,0x4210,0xffd0,0x5af0,0x6c30,
+          0x5320,0xfed0,0x38e0,0x7e50,0x2100,0xcfe0,0x6df0,0xac30)
+ rgb=[bytes(17*((word>>s)&15) for s in (4,8,12)) for word in palette]
+ hits=total=0
+ for y in range(18,162,3):
+  for x in range(0,320,3):
+   ink=(bank[(y-18)*160+x//2]>>(4*(x%2)))&15
+   off=(2*y*640+2*x)*3
+   hits+=pixels[off:off+3]==rgb[ink];total+=1
+ assert hits/total>.90,f'illustrated pump backdrop mismatch ({hits}/{total})'
  with wave.open(str(out/'pump.wav'),'rb') as sound:
   assert sound.getsampwidth()==2 and sound.getnchannels()==1
   rate=sound.getframerate()

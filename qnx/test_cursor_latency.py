@@ -12,6 +12,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--socket', default='/tmp/river-keepers-icon2.sock')
     parser.add_argument('--output', type=pathlib.Path, default=pathlib.Path('build/cursor-latency'))
+    scene = parser.add_mutually_exclusive_group()
+    scene.add_argument('--map', action='store_true')
+    scene.add_argument('--title', action='store_true')
+    scene.add_argument('--inspect', action='store_true', help='measure the pump inspection challenge')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     screen = (args.output / 'cursor.ppm').resolve()
@@ -40,17 +44,33 @@ def main():
 
     command('icon2-type', '0', 'sh /plant/run\\r')
     try:
-        advance(12)
-        command('icon2-key', '0', '38')
-        advance(4)
-        move(-115, -30)
-        advance(3)
-        command('icon2-key', '0', '49')
-        advance(5)
-        move(5, -37)
+        advance(20)
+        if not args.title:
+            command('icon2-key', '0', '38')
+            advance(4)
+        if args.map or args.title:
+            move(-110,-67)
+        else:
+            move(-115, -30)
+            advance(3)
+            command('icon2-key', '0', '49')
+            advance(5)
+            if args.inspect:
+                move(-1,95)
+                advance(2)
+                command('icon2-key', '0', '49')
+                advance(3)
+                move(6,-132)
+            else:
+                move(5,-37)
         x, y = 50, 53
         advance(3)
-        assert cursor_visible(x, y), 'pump station cursor missing'
+        for _ in range(15):
+            if cursor_visible(x, y):
+                break
+            advance(.02)
+        else:
+            raise AssertionError('pump station cursor missing')
         delays = []
         for i, target in enumerate([80,115,150,185,220,255,225,190,155,120,85,50]*2):
             advance(.08+(i%5)*.07)

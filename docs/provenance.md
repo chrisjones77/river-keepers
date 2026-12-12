@@ -83,3 +83,32 @@ in the emulator with the station score playing. A separate rapid pump mission
 with the music toggled off also completed. Matching its DAC recording against
 the PCM bank located eleven upward chord brushes and one downward brush.
 The original seven pump phrases still match the earlier bank byte for byte.
+
+## ICON2 illustrated scenes
+
+The three River Keepers concept illustrations were generated for this project,
+reduced to the emulator's palette and adapted into editable indexed PNGs.
+The host asset compiler removes the painted pointer and loose-mount hint,
+registers the live targets, and builds the animation frames.
+
+On the same emulated 1 MiB configuration with the sampled band playing,
+24 scripted movements at the previous pump station measured a 379.4 ms
+median and a 1,121.8 ms maximum from movement to visible cursor. The
+illustrated build produced the following guest-time measurements.
+
+| Scene | Movements | Median | Maximum |
+| --- | ---: | ---: | ---: |
+| Title | 24 | 99 ms | 198 ms |
+| Map | 24 | 115.5 ms | 198 ms |
+| Pump station | 24 | 99 ms | 198 ms |
+| Mount inspection | 24 | 132 ms | 198 ms |
+
+The probe polls the emulator framebuffer. Times include its sampling interval.
+During a separate inspection, switching motion off froze the art region;
+switching it back on produced changing frames. The demonstration uses
+the emulator's DAC recording with gain normalization.
+
+On a fresh boot of the illustrated build, the three rapid-input missions
+each finished with a verified handoff, zero input overflows and both child
+tasks joined. The audio task reported a maximum polling gap of one 50 ms guest tick
+in every mission. The input task reached two ticks in the grades 6–8 run.

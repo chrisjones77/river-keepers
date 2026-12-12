@@ -147,10 +147,20 @@ static int render_game_changed(void)
  }
  return 0;
 }
+#ifdef PLANT_ICON2
+#include "pump_scene.h"
+#endif
 static void render(void)
 {
  int state[24],full,dynamic,supported,pose;long note=music_notes_played;
  unsigned snapshot=62400;
+#ifdef PLANT_ICON2
+ if((page==0 && title_segment)||(page==2 && map_segment)){art_tour();return;}
+ if(art_segment && ((page==6 && station==0)||(page==9 && challenge==INSPECT))){
+  art_render();return;
+ }
+ if(art_page){art_page=0;render_valid=render_cursor_valid=0;}
+#endif
  if(!platform_cache_init()){title_ready=0;title_grade=-1;render_cursor_valid=render_valid=0;render_reference=1;render_full();render_reference=0;pointer_picture();graphics_damage(0,0,320,240);platform_present();return;}
  state[0]=page;state[1]=station;state[2]=tool;state[3]=motion;state[4]=level;
  state[5]=challenge;state[6]=stage;state[7]=revealed;state[8]=carrying;state[9]=slider_value;
