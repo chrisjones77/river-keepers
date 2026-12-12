@@ -1,0 +1,14 @@
+/build/
+/dist/
+/evidence/
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+/tools/demo-recorder/target/
+*.img
+*.bin
+*.iso
+*.rom
+*.wav
+*.mp4

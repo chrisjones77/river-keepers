@@ -1,0 +1,34 @@
+{
+  "target": "ICON1 1 MiB, native Quantum C, QNX 2.05b / SSW 4.10.05",
+  "features": [
+    "Five pitch-controlled LPC scat parts",
+    "120 BPM speaker bass/chops/rolls",
+    "Dedicated native speech worker",
+    "Hints preempt singing",
+    "Animated mouths and dirty captions"
+  ],
+  "load_header_u16": [
+    1,
+    59116,
+    45557,
+    9414,
+    0,
+    4096,
+    0
+  ],
+  "test_provenance": "Final energy-cap-7 bank checked by asset validation, final sync/duet tests and fresh-boot recording. Other native regressions used identical final code and earlier cap-12 bank.",
+  "audio": {
+    "raw_peak": 1.299232840538025,
+    "raw_overrange_samples": 462,
+    "demo_gain": 0.65,
+    "decoded_aac_peak": 0.8421276807785034,
+    "added_audio": false
+  },
+  "limits": [
+    "Robotic, quantized pitch; one speech voice and one monophonic speaker.",
+    "Live emulator combined audio still has occasional overrange peaks. Demo has constant gain headroom.",
+    "No separate human listening acceptance or physical hardware test.",
+    "Cold sprite redraw remains slower than cached animation."
+  ],
+  "status": "Historical pre-extraction emulator evidence; not a new standalone guest run."
+}

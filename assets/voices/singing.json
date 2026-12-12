@@ -1,0 +1,207 @@
+[
+  {
+    "character": "BEAVER",
+    "words": "dum dee dum doo",
+    "offset": 0,
+    "frames": 81,
+    "duration_ms": 2025,
+    "energy_cap": 7,
+    "energy_boost": 2,
+    "target_hz": [
+      196,
+      247,
+      294,
+      196
+    ],
+    "actual_hz": [
+      195.1219512195122,
+      250.0,
+      296.2962962962963,
+      195.1219512195122
+    ],
+    "pitch_indices": [
+      [
+        27,
+        18,
+        13,
+        27
+      ],
+      [
+        17,
+        10,
+        6,
+        17
+      ],
+      [
+        13,
+        8,
+        4,
+        13
+      ]
+    ]
+  },
+  {
+    "character": "QUACK",
+    "words": "quack a doo dah",
+    "offset": 972,
+    "frames": 81,
+    "duration_ms": 2025,
+    "energy_cap": 7,
+    "energy_boost": 2,
+    "target_hz": [
+      196,
+      247,
+      294,
+      247
+    ],
+    "actual_hz": [
+      195.1219512195122,
+      250.0,
+      296.2962962962963,
+      250.0
+    ],
+    "pitch_indices": [
+      [
+        27,
+        18,
+        13,
+        18
+      ],
+      [
+        17,
+        10,
+        6,
+        10
+      ],
+      [
+        13,
+        8,
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "character": "RIBBIT",
+    "words": "bom ba dee dum",
+    "offset": 1944,
+    "frames": 81,
+    "duration_ms": 2025,
+    "energy_cap": 7,
+    "energy_boost": 2,
+    "target_hz": [
+      98,
+      147,
+      123,
+      98
+    ],
+    "actual_hz": [
+      100.0,
+      150.9433962264151,
+      123.07692307692308,
+      100.0
+    ],
+    "pitch_indices": [
+      [
+        45,
+        34,
+        39,
+        45
+      ],
+      [
+        38,
+        27,
+        31,
+        38
+      ],
+      [
+        34,
+        22,
+        29,
+        34
+      ]
+    ]
+  },
+  {
+    "character": "OXY",
+    "words": "doo bee dee doo",
+    "offset": 2916,
+    "frames": 81,
+    "duration_ms": 2025,
+    "energy_cap": 7,
+    "energy_boost": 2,
+    "target_hz": [
+      196,
+      294,
+      247,
+      196
+    ],
+    "actual_hz": [
+      195.1219512195122,
+      296.2962962962963,
+      250.0,
+      195.1219512195122
+    ],
+    "pitch_indices": [
+      [
+        27,
+        13,
+        18,
+        27
+      ],
+      [
+        17,
+        6,
+        10,
+        17
+      ],
+      [
+        13,
+        4,
+        8,
+        13
+      ]
+    ]
+  },
+  {
+    "character": "POSTBOT",
+    "words": "beep bop beep boop",
+    "offset": 3888,
+    "frames": 81,
+    "duration_ms": 2025,
+    "energy_cap": 7,
+    "energy_boost": 2,
+    "target_hz": [
+      196,
+      196,
+      147,
+      196
+    ],
+    "actual_hz": [
+      195.1219512195122,
+      195.1219512195122,
+      150.9433962264151,
+      195.1219512195122
+    ],
+    "pitch_indices": [
+      [
+        27,
+        27,
+        34,
+        27
+      ],
+      [
+        17,
+        17,
+        27,
+        17
+      ],
+      [
+        13,
+        13,
+        22,
+        13
+      ]
+    ]
+  }
+]

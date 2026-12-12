@@ -1,0 +1,218 @@
+[
+  {
+    "speaker": "BEAVER",
+    "text": "Welcome, river keepers!",
+    "offset": 0,
+    "length": 323,
+    "period_percent": 100,
+    "duration_ms": 1450
+  },
+  {
+    "speaker": "QUACK",
+    "text": "Quack! Detective on duty!",
+    "offset": 323,
+    "length": 276,
+    "period_percent": 65,
+    "duration_ms": 1300
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "Professor Ribbit, at your service!",
+    "offset": 599,
+    "length": 532,
+    "period_percent": 135,
+    "duration_ms": 2475
+  },
+  {
+    "speaker": "OXY",
+    "text": "Bubbles! I made bubbles!",
+    "offset": 1131,
+    "length": 328,
+    "period_percent": 48,
+    "duration_ms": 1425
+  },
+  {
+    "speaker": "POSTBOT",
+    "text": "Official nonsense department.",
+    "offset": 1459,
+    "length": 386,
+    "period_percent": 115,
+    "duration_ms": 1800
+  },
+  {
+    "speaker": "QUACK",
+    "text": "Hover over all three bolts.",
+    "offset": 1845,
+    "length": 368,
+    "period_percent": 65,
+    "duration_ms": 1600
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "Keep the bottle on the path.",
+    "offset": 2213,
+    "length": 328,
+    "period_percent": 135,
+    "duration_ms": 1500
+  },
+  {
+    "speaker": "QUACK",
+    "text": "Wrench first, then bolts in order.",
+    "offset": 2541,
+    "length": 400,
+    "period_percent": 65,
+    "duration_ms": 1800
+  },
+  {
+    "speaker": "OXY",
+    "text": "Match capacity to incoming flow.",
+    "offset": 2941,
+    "length": 431,
+    "period_percent": 48,
+    "duration_ms": 1825
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "Match the gauge to the sample.",
+    "offset": 3372,
+    "length": 384,
+    "period_percent": 135,
+    "duration_ms": 1725
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "Plot three readings, then compare.",
+    "offset": 3756,
+    "length": 446,
+    "period_percent": 135,
+    "duration_ms": 2025
+  },
+  {
+    "speaker": "QUACK",
+    "text": "Clank caught! More clues next.",
+    "offset": 4202,
+    "length": 369,
+    "period_percent": 65,
+    "duration_ms": 1650
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "Crumb smugglers foiled!",
+    "offset": 4571,
+    "length": 434,
+    "period_percent": 135,
+    "duration_ms": 1850
+  },
+  {
+    "speaker": "QUACK",
+    "text": "Bolt train ready! Test it next.",
+    "offset": 5005,
+    "length": 376,
+    "period_percent": 65,
+    "duration_ms": 1725
+  },
+  {
+    "speaker": "OXY",
+    "text": "Bubble parade! Test it next.",
+    "offset": 5381,
+    "length": 320,
+    "period_percent": 48,
+    "duration_ms": 1500
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "Fake moustache removed! Test again.",
+    "offset": 5701,
+    "length": 483,
+    "period_percent": 135,
+    "duration_ms": 2225
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "Fish news! Checks passed.",
+    "offset": 6184,
+    "length": 271,
+    "period_percent": 135,
+    "duration_ms": 1525
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "Good test! More work to do.",
+    "offset": 6455,
+    "length": 351,
+    "period_percent": 135,
+    "duration_ms": 1575
+  },
+  {
+    "speaker": "QUACK",
+    "text": "Sneaky bolt! Try again.",
+    "offset": 6806,
+    "length": 300,
+    "period_percent": 65,
+    "duration_ms": 1350
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "Crumbs! Fresh bottle, same path.",
+    "offset": 7106,
+    "length": 500,
+    "period_percent": 135,
+    "duration_ms": 2350
+  },
+  {
+    "speaker": "QUACK",
+    "text": "That bolt missed its train!",
+    "offset": 7606,
+    "length": 307,
+    "period_percent": 65,
+    "duration_ms": 1375
+  },
+  {
+    "speaker": "OXY",
+    "text": "Bubble traffic jam! Check the numbers.",
+    "offset": 7913,
+    "length": 445,
+    "period_percent": 48,
+    "duration_ms": 2000
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "The gauge is wearing a disguise!",
+    "offset": 8358,
+    "length": 402,
+    "period_percent": 135,
+    "duration_ms": 1775
+  },
+  {
+    "speaker": "RIBBIT",
+    "text": "Fish demand facts! Check the graph.",
+    "offset": 8760,
+    "length": 476,
+    "period_percent": 135,
+    "duration_ms": 2300
+  },
+  {
+    "speaker": "POSTBOT",
+    "text": "Paperwork requires actual facts.",
+    "offset": 9236,
+    "length": 546,
+    "period_percent": 115,
+    "duration_ms": 2575
+  },
+  {
+    "speaker": "POSTBOT",
+    "text": "Stamped! Fish demand receipts.",
+    "offset": 9782,
+    "length": 447,
+    "period_percent": 115,
+    "duration_ms": 2175
+  },
+  {
+    "speaker": "BEAVER",
+    "text": "Banjo emergency! Pick faster!",
+    "offset": 10229,
+    "length": 455,
+    "period_percent": 100,
+    "duration_ms": 2075
+  }
+]

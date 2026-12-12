@@ -1,0 +1,100 @@
+# Standalone development
+
+New here? The [ICON QNX Native C skill](https://github.com/chrisjones77/skills/tree/main/icon-qnx-native-c)
+provides historical toolchain, native task, graphics and audio guidance. Follow
+its README to install it in your agent, then invoke `$icon-qnx-native-c` in this
+checkout. Choose the original ICON1 path; ICON2 is outside this repository's
+current target. Skill installation is optional and does not install the tools.
+
+## External tools and media
+
+Obtain `icon-cli` and `icon-ci` from [icon-emu releases](https://github.com/danifunker/icon-emu/releases)
+or build its CLI separately. Add them to PATH, or set `ICON_CI` to the absolute
+client path. The scripts no longer require this project to be nested in the
+emulator checkout. Follow the emulator's [rebuild guide](https://github.com/danifunker/icon-emu/blob/main/docs/REBUILD.md)
+for permitted system media. Preserve the original disk checksum and work on copies.
+
+The period Quantum C tools were obtained from the
+[QNX 2.21 preservation archive](https://archive.org/details/qnx_2.21_86box).
+Access and licensing are separate from this source repository. After obtaining
+and extracting it locally, the project-owned setup helper can prepare a NEW disk:
+
+```sh
+python3 qnx/setup_toolchain.py --icon-cli /path/to/icon-cli \
+  --base /path/to/original-icon.img \
+  --toolchain-image /path/to/qnx-toolchain.img \
+  --output /path/to/river-keepers-dev.img
+```
+
+It refuses an existing output and checks the base checksum. It copies compiler
+programs/libraries into the private development disk, not into this repository.
+
+## Boot and compile
+
+Start the emulator separately (replace the example paths):
+
+```sh
+icon-cli serve --socket /tmp/river-keepers.sock --rom /path/to/rom.bin \
+  --hd /path/to/river-keepers-dev.img --workstations 1 --ram-kb 1024
+```
+
+In another terminal, use `icon-ci --socket /tmp/river-keepers.sock` with `power 0`,
+`power 1`, then `login` for fileserver slot 0 and workstation slot 1 using the
+credentials for your disk. Consult the installed client's help for exact syntax.
+Use an ordinary workstation text console with no competing graphical app.
+
+Install `requirements-dev.txt` in a host virtual environment and ensure Clang is
+on PATH. Run the prepare/build/install commands in the main README from the
+repository root. They compile inside the guest using Quantum C; host tests are
+not a substitute. Full builds are the default. Use `--incremental` only when the
+same live guest still has matching objects and headers.
+
+After a clean game exit, save a new private image with:
+
+```sh
+icon-ci --socket /tmp/river-keepers.sock hd-save /path/to/river-keepers-built.img
+```
+
+Do not edit the disk offline while a server owns an in-memory copy. Keep disk
+images outside Git. A public source archive must also exclude linked executables
+containing proprietary compiler runtime material unless separately cleared.
+
+## Tests
+
+Run `make check check-elks-ui check-retained check-band check-assets` on the host.
+For guest tests, use `qnx/test_guest.py`, `qnx/test_voices.py`, and
+`qnx/test_rtos.py` with `--socket /tmp/river-keepers.sock`. Their `--help` lists
+supported arguments. They act on the running development guest.
+
+Native helpers can be built with `qnx/build_helper.py`, for example:
+
+```sh
+python3 qnx/build_helper.py qnx/sync_test.c --name synctest --socket /tmp/river-keepers.sock
+icon-ci --socket /tmp/river-keepers.sock run --slot 1 --timeout 180 /tmp/synctest
+```
+
+Inspect the printed guest receipts. Host command success alone does not establish
+that gameplay, audio or shutdown passed. See [rendering](../qnx/RENDERING.md),
+[tasks](../qnx/RTOS.md) and [singing](../qnx/SINGING.md).
+
+## Assets and optional recording
+
+Runtime title, dialogue and singing assets are included. A normal game build
+needs no TTS download. For voice regeneration, obtain the source headers and
+prepared diphone/dictionary files documented in [speech provenance](../assets/voices/README.md),
+set `ICON_ELKS_SPEECH` to their directory, and run the corresponding script in
+`scripts/`. The external TTS implementation/data are not bundled here.
+
+The optional recorder builds with Rust/Cargo and requires FFmpeg. It uses the
+pinned external `icon-core` source, not a bundled emulator:
+
+```sh
+cargo build --release --manifest-path tools/demo-recorder/Cargo.toml --bin qnx_record
+tools/demo-recorder/target/release/qnx_record /path/to/rom.bin \
+  /path/to/river-keepers-built.img qnx/singing-demo.json build/recording
+```
+
+Its event script assumes the prepared game is at `/plant/run`. Review it for your
+guest before use. It outputs actual emulated video, raw speaker/speech audio and
+capture metadata. Check combined audio levels before muxing/encoding; disclose
+any gain adjustment. Generated recordings remain local/ignored by default.

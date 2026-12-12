@@ -1,0 +1,126 @@
+; Native QNX 2 / ICON kernel services. Arguments use Quantum C stack ABI.
+        seg 1
+<track_start>:
+        mov ax,#46
+        int 92
+        ret
+<track_stop>:
+        mov ax,#47
+        int 92
+        ret
+<track_x>:
+        mov ax,#48
+        int 92
+        ret
+<track_y>:
+        mov ax,#49
+        int 92
+        ret
+<nv_read>:
+        mov ax,#45
+        int 92
+        ret
+<speech_tid>:
+        mov ax,#5
+        int 112
+        ret
+<irq_disable>:
+        cli
+        ret
+<irq_enable>:
+        sti
+        ret
+<out_word>:
+        push bp
+        mov bp,sp
+        push dx
+        mov dx,4[bp]
+        mov ax,6[bp]
+    b   data 239
+        pop dx
+        pop bp
+        ret
+; Masked sprite rows; reference instructions: sprite-blend.S
+<sprite_blend>:
+    b   data 85
+    b   data 137
+    b   data 229
+    b   data 30
+    b   data 6
+    b   data 86
+    b   data 87
+    b   data 83
+    b   data 81
+    b   data 82
+    b   data 140
+    b   data 216
+    b   data 142
+    b   data 192
+    b   data 139
+    b   data 70
+    b   data 4
+    b   data 142
+    b   data 216
+    b   data 139
+    b   data 118
+    b   data 6
+    b   data 137
+    b   data 243
+    b   data 129
+    b   data 195
+    b   data 160
+    b   data 5
+    b   data 139
+    b   data 126
+    b   data 8
+    b   data 139
+    b   data 86
+    b   data 12
+    b   data 139
+    b   data 78
+    b   data 10
+    b   data 38
+    b   data 138
+    b   data 5
+    b   data 50
+    b   data 4
+    b   data 34
+    b   data 7
+    b   data 38
+    b   data 48
+    b   data 5
+    b   data 70
+    b   data 67
+    b   data 71
+    b   data 226
+    b   data 241
+    b   data 131
+    b   data 199
+    b   data 80
+    b   data 43
+    b   data 126
+    b   data 10
+    b   data 74
+    b   data 117
+    b   data 229
+    b   data 90
+    b   data 89
+    b   data 91
+    b   data 95
+    b   data 94
+    b   data 7
+    b   data 31
+    b   data 93
+    b   data 195
+        seg 3
+        export <sprite_blend>
+        export <irq_disable>
+        export <irq_enable>
+        export <out_word>
+        export <track_start>
+        export <track_stop>
+        export <track_x>
+        export <track_y>
+        export <nv_read>
+        export <speech_tid>
+        end

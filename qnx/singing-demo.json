@@ -1,0 +1,106 @@
+{
+  "workstation": true,
+  "duration": 112,
+  "events": [
+    {
+      "at": 0,
+      "keys": "sh /plant/run\r",
+      "click": false,
+      "caption": "Native QNX singing band"
+    },
+    {
+      "at": 25,
+      "keys": "2",
+      "click": false,
+      "caption": "Explore the plant"
+    },
+    {
+      "at": 25.5,
+      "keys": "",
+      "click": false,
+      "caption": "Move to pump",
+      "mouse": [
+        -115,
+        -30
+      ]
+    },
+    {
+      "at": 28,
+      "keys": "",
+      "click": true,
+      "caption": "Quack takes a verse"
+    },
+    {
+      "at": 45,
+      "keys": "2",
+      "click": false,
+      "caption": "Map"
+    },
+    {
+      "at": 45.5,
+      "keys": "",
+      "click": false,
+      "caption": "Move to lab",
+      "mouse": [
+        76,
+        0
+      ]
+    },
+    {
+      "at": 48,
+      "keys": "",
+      "click": true,
+      "caption": "Ribbit takes a verse"
+    },
+    {
+      "at": 65,
+      "keys": "2",
+      "click": false,
+      "caption": "Map"
+    },
+    {
+      "at": 65.5,
+      "keys": "",
+      "click": false,
+      "caption": "Move to aeration",
+      "mouse": [
+        76,
+        0
+      ]
+    },
+    {
+      "at": 68,
+      "keys": "",
+      "click": true,
+      "caption": "Oxy takes a verse"
+    },
+    {
+      "at": 85,
+      "keys": "2",
+      "click": false,
+      "caption": "Map"
+    },
+    {
+      "at": 85.5,
+      "keys": "",
+      "click": false,
+      "caption": "Move to office",
+      "mouse": [
+        76,
+        0
+      ]
+    },
+    {
+      "at": 88,
+      "keys": "",
+      "click": true,
+      "caption": "Postbot takes a verse"
+    },
+    {
+      "at": 108,
+      "keys": "q",
+      "click": false,
+      "caption": "Clean native shutdown"
+    }
+  ]
+}

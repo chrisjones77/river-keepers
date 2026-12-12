@@ -1,0 +1,9 @@
+[package]
+name = "river-keepers-recorder"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[workspace]
+[dependencies]
+icon-core = { git = "https://github.com/danifunker/icon-emu", rev = "ad760e3745108466fcd60542456c95bbdeeffa80" }
+serde_json = "1"
