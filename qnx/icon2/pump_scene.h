@@ -9,6 +9,7 @@ static void art_patch(unsigned segment,unsigned src,int x,int y,int w,int h,int 
  int row;
  unsigned dst=(unsigned)y*160+x/2;
  src+=(unsigned)(w/2*h)*frame;
+ if(w==320){memxcpy(icon2_pixels,dst,segment,src,(unsigned)160*h);return;}
  for(row=0;row<h;++row){
   memxcpy(icon2_pixels,dst,segment,src,w/2);
   dst+=160;src+=w/2;
@@ -34,7 +35,8 @@ static void art_cursor_draw(void){
  for(y=0;y<art_h;++y){
   memxcpy(my_ds(),art_under[y],icon2_pixels,dst,art_w);
   for(i=0;i<art_w;++i)
-   art_row[i]=(art_under[y][i]&pointer_mask[at+i])|pointer_ink[at+i];
+   art_row[i]=(art_under[y][i]&pointer_mask[at+i])|
+    (pointer_ink[at+i]*((page==9 && carrying)?6:1));
   at+=6;
   memxcpy(icon2_pixels,dst,my_ds(),art_row,art_w);dst+=160;
  }

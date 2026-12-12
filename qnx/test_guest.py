@@ -5,7 +5,8 @@ No in-game state injection. Requires a logged-in workstation, slot 1.
 """
 import subprocess,pathlib,argparse,json,re,wave
 root=pathlib.Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--grade',type=int,default=0);p.add_argument('--scenario',type=int,default=0);p.add_argument('--rapid',action='store_true');p.add_argument('--music-off',action='store_true',help='check ICON2 action cues with the tune muted');p.add_argument('--output',default='build/qnx-rtos/evidence');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--grade',type=int,default=0);p.add_argument('--scenario',type=int,default=0);p.add_argument('--rapid',action='store_true');p.add_argument('--music-off',action='store_true',help='check ICON2 action cues with the tune muted');p.add_argument('--output',default='build/qnx-rtos/evidence');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');p.add_argument('--gallery',action='store_true',help='visit and verify illustrated ICON2 views');a=p.parse_args()
+if a.gallery and a.target!='icon2':p.error('--gallery requires --target icon2')
 if a.music_off and a.target!='icon2':p.error('--music-off requires --target icon2')
 a.socket=a.socket or ('/tmp/river-keepers.sock' if a.target=='icon1' else '/tmp/river-keepers-icon2.sock')
 out=root/a.output;out.mkdir(exist_ok=True,parents=True)
@@ -41,11 +42,42 @@ def move(nx,ny,delay=2.5):
  cmd('mouse','1',str(nx-x),str(ny-y));x,y=nx,ny;idle(delay)
 def click(nx,ny):move(nx,ny);cmd('click','1');idle(2.5)
 def shot(name):cmd('screenshot','1',str(out/(f'g{a.grade}-s{a.scenario}-{name}.ppm')))
+def check_view(name):
+ if not a.gallery:return
+ from PIL import Image
+ build=root/'build/qnx-icon2'
+ file,x,y,w,h=json.loads((build/'gallery.json').read_text())[name]
+ data=(build/file).read_bytes()
+ words=(0x3100,0xefa0,0x4cf0,0x9d30,0x4210,0xffd0,0x5af0,0x6c30,
+        0x5320,0xfed0,0x38e0,0x7e50,0x2100,0xcfe0,0x6df0,0xac30)
+ inks=[tuple(17*((v>>s)&15) for s in (4,8,12)) for v in words]
+ samples=[]
+ for dy in range(2,h-1,3):
+  for dx in range(2,w-1,3):
+   idx=(data[(dy*w+dx)//2]>>(4*(dx%2)))&15
+   if idx not in (0,4,8,12) and (name not in ('HELP','AUDIT','INCIDENT','TREND','COSTS') or dy>18):
+    samples.append(((2*(x+dx),2*(y+dy)),inks[idx]))
+ assert len(samples)>12,name
+ frame=out/'view.ppm'
+ for _ in range(18):
+  cmd('screenshot','1',str(frame))
+  with Image.open(frame) as im:
+   pix=im.load()
+   ratio=sum(pix[xy]==rgb for xy,rgb in samples)/len(samples)
+   if ratio>.85:
+    # A cold page transfer can expose the picture ahead of its live lettering.
+    idle(1.5);cmd('screenshot','1',str(frame))
+    with Image.open(frame) as settled:settled.save(out/(name.lower()+'.png'))
+    return
+  idle(.5)
+ raise AssertionError(f'{name}: only {ratio:.0%} of illustrated pixels matched')
 def station(n,tool):
  key('2')
  location=((64,70),(62,142),(223,64),(243,142))[n] if a.target=='icon2' else (45+n*76,90)
- click(*location);shot('station'+str(n));click(44+tool*77,185)
-def lesson():click(160,195)
+ click(*location)
+ if n:check_view(('','LAB','AIR','OFFICE')[n])
+ shot('station'+str(n));click(44+tool*77,185)
+def lesson(name):check_view("LESSON_"+name);click(160,195)
 if a.target=='icon2':
  import secrets
  receipt_file='/tmp/rk'+secrets.token_hex(4)
@@ -59,6 +91,10 @@ if a.target=='icon2':idle(5)
 if a.music_off:key('t')
 if a.grade:click(270,215)
 click(160,215)
+if a.gallery and a.scenario==0:
+ for shortcut,name in [('1','HELP'),('l','WATER'),('3','INCIDENT'),('4','TREND'),('5','AUDIT'),('a','COSTS'),('h','REVIEW')]:
+  key(shortcut);check_view(name)
+ key('r')
 for i in range(a.scenario):key('n')
 print('Testing grade',a.grade,'scenario',a.scenario,flush=True)
 station(0,0)
@@ -67,32 +103,32 @@ bolts,ybolt=((124,196,268),152) if a.target=="icon2" else ((80,160,240),103)
 click(bolts[1],ybolt)
 for xx in bolts:move(xx,ybolt,0.15 if a.rapid else 2.5)
 shot('inspect')
-click(bolts[1] if a.scenario==0 else 160,ybolt if a.scenario==0 else 172);lesson()
+click(bolts[1] if a.scenario==0 else 160,ybolt if a.scenario==0 else 172);lesson("INSPECT")
 print('inspection completed',flush=True)
-station(1,0)
+station(1,0);check_view('SAMPLE_HARD' if a.grade else 'SAMPLE')
 # A direct crossing must reject the contaminated sample, then retry cleanly.
 click(38,120);move(279,120)
 click(38,120)
 for pt in [(110,120),(110,80),(215,80),(215,120),(279,120)]:move(*pt,delay=0.15 if a.rapid else 2.5)
-shot('sample');click(279,120);lesson()
+shot('sample');click(279,120);lesson("SAMPLE")
 print('sample completed',flush=True)
 if a.scenario==0:
- station(0,1);click(40,143)
+ station(0,1);check_view("REPAIR");click(40,143)
  for pt in [(90,111),(160,83),(230,111)]:click(*pt)
- lesson()
+ lesson("REPAIR")
 else:
- station(2,0);click(60,125);click(160,172) # deliberately insufficient capacity
- click(260,125);shot('capacity');click(160,172);lesson()
+ station(2,0);check_view("ADJUST");click(60,125);click(160,172) # deliberately insufficient capacity
+ click(260,125);shot('capacity');click(160,172);lesson('ADJUST')
 if a.scenario==2:
- station(1,1);click(206,125);shot('calibration');click(160,172);lesson()
+ station(1,1);check_view("CALIBRATE");click(206,125);shot('calibration');click(160,172);lesson('CALIBRATE')
 print('repair/adjust completed',flush=True)
-station(1,2)
+station(1,2);check_view("VERIFY")
 flow=[49,85,73][a.scenario]
 for xx in (80,160,240):click(xx,172-flow)
-shot('verify');click(85,190);lesson()
+shot('verify');click(85,190);lesson('VERIFY')
 station(3,2) # document
 click(275,185) # finish
-shot('reward')
+check_view('REWARD');shot('reward')
 key('q');idle(2)
 if a.target=='icon2':
  drain_audio();audio_file.close();audio_file=None

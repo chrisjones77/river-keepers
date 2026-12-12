@@ -16,6 +16,7 @@ def main():
     scene.add_argument('--map', action='store_true')
     scene.add_argument('--title', action='store_true')
     scene.add_argument('--inspect', action='store_true', help='measure the pump inspection challenge')
+    scene.add_argument('--room', choices=['lab','air','office','sample'], help='measure an illustrated crew station or sample route')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     screen = (args.output / 'cursor.ppm').resolve()
@@ -51,18 +52,19 @@ def main():
         if args.map or args.title:
             move(-110,-67)
         else:
-            move(-115, -30)
+            sx,sy={'lab':(62,142),'sample':(62,142),'air':(223,64),
+                   'office':(243,142)}.get(args.room,(45,90))
+            move(sx-160,sy-120)
             advance(3)
             command('icon2-key', '0', '49')
-            advance(5)
-            if args.inspect:
-                move(-1,95)
+            advance(6)
+            if args.inspect or args.room=='sample':
+                move(44-sx,185-sy)
                 advance(2)
                 command('icon2-key', '0', '49')
-                advance(3)
-                move(6,-132)
-            else:
-                move(5,-37)
+                advance(6)
+                sx,sy=44,185
+            move(50-sx,53-sy)
         x, y = 50, 53
         advance(3)
         for _ in range(15):
@@ -70,7 +72,7 @@ def main():
                 break
             advance(.02)
         else:
-            raise AssertionError('pump station cursor missing')
+            raise AssertionError('cursor missing at the starting position')
         delays = []
         for i, target in enumerate([80,115,150,185,220,255,225,190,155,120,85,50]*2):
             advance(.08+(i%5)*.07)

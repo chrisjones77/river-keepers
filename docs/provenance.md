@@ -112,3 +112,23 @@ On a fresh boot of the illustrated build, the three rapid-input missions
 each finished with a verified handoff, zero input overflows and both child
 tasks joined. The audio task reported a maximum polling gap of one 50 ms guest tick
 in every mission. The input task reached two ticks in the grades 6–8 run.
+
+## Illustrated ICON2 stations and field guide
+
+The lab, blower house, office, bandstand, waterworks and repair bench were
+cropped from an original AI-generated illustration sheet and indexed for
+the ICON2 palette. The build draws the route, wrench targets, setting scales
+and verification chart at the game’s input coordinates. The README montage
+uses actual emulator frames. The screenshots include both grade settings.
+
+All three missions completed in the emulator with a verified handoff,
+zero input overflow and both QNX child tasks joined. The framebuffer test
+also visited an early handoff and the reference pages. With the music
+enabled, 24 moves in each scene gave these times to a visible cursor.
+
+| Scene | Median guest time | Maximum guest time |
+| --- | ---: | ---: |
+| Lab | 99 ms | 165 ms |
+| Blower house | 132 ms | 198 ms |
+| Office | 99 ms | 165 ms |
+| Sample route | 132 ms | 198 ms |

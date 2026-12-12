@@ -165,6 +165,10 @@ static void challenge_page(void)
  }else if(challenge==SAMPLE){
   graphics_text(10,29,"SAMPLE SAFARI",2);
   graphics_text(10,44,"Click bottle. Stay on blue. Click jar.",1);
+#ifdef PLANT_ICON2
+  if(!gallery_current)
+#endif
+  {
   fill(14,60,291,104,3);
   fill(38-r,120-r,72+2*r,2*r+1,0);fill(110-r,80-r,2*r+1,40+2*r,0);
   fill(110-r,80-r,105+2*r,2*r+1,0);fill(215-r,80-r,2*r+1,40+2*r,0);
@@ -182,11 +186,16 @@ static void challenge_page(void)
   if(!carrying)action_icon(SAMPLE,38,120,1);
   graphics_box(268,108,23,27,1);graphics_text(265,140,"JAR",2);
   actor_face(29,183,0,carrying?1:0);
+  }
   graphics_text(60,170,"BLUE = CLEAN. GREEN = EXTRA DIRT.",1);
   graphics_text(60,187,carrying?"OUTSMART THE CRUMB SMUGGLERS!":"RIBBIT NEEDS A CRUMB-FREE SAMPLE.",2);
  }else if(challenge==REPAIR){
   graphics_text(10,29,"WRENCH RHYTHM / 1-2-3",2);
   graphics_text(10,44,"Click wrench. Click bolts in order: 1 2 3.",1);
+#ifdef PLANT_ICON2
+  if(!gallery_current)
+#endif
+  {
   fill(66,63,192,80,1);fill(69,66,186,74,0);
   for(i=0;i<3;++i){x=90+i*70;y=i==1?83:111;ring(x,y,11,i<stage?3:2);sprintf(b,"%d",i+1);graphics_text(x-2,y-3,b,1);}
   if(!carrying)action_icon(REPAIR,40,143,2);
@@ -201,6 +210,7 @@ static void challenge_page(void)
    }
    if(i<2)graphics_line(x+45,169,x+58,169,1);
    if(i<stage)learning_star(x+22,150);
+  }
   }
   graphics_text(54,192,"BUILD THE BOLT TRAIN. NO NEED TO RUSH.",1);
  }else if(challenge==ADJUST||challenge==CALIBRATE){
@@ -237,12 +247,17 @@ static void challenge_page(void)
  }else if(challenge==VERIFY){
   graphics_text(10,29,"FISHY FACTS / PLOT THE READINGS",2);
   sprintf(b,"Reading %d   Limit %d   Point %d/3",plant.flow,plant.capacity,stage<3?stage+1:3);graphics_text(10,45,b,1);
+#ifdef PLANT_ICON2
+  if(!gallery_current)
+#endif
+  {
   graphics_line(42,65,42,172,1);graphics_line(42,172,270,172,1);
   for(i=0;i<=100;i+=20){y=172-i;sprintf(b,"%d",i);graphics_text(17,y-3,b,1);graphics_line(42,y,270,y,3);}
   y=172-plant.capacity;graphics_line(42,y,270,y,2);
   for(i=0;i<3;++i){x=80+i*80;graphics_line(x,66,x,172,1);if(i<stage)disk(x,172-(plant.flow>100?100:plant.flow),3,2);else if(i==stage)graphics_text(x-2,60,"V",2);}
   actor_face(295,104,0,stage==3?2:1);
   graphics_line(287,127,303,132,2);graphics_line(303,127,287,132,2);
+  }
   if(stage<3){
    for(i=0;i<3;++i){fish(74+i*80,184,i<stage?2:1);}
    graphics_text(42,196,"THREE FISH REPORTS. CHECK EVERY ONE.",1);
@@ -271,6 +286,10 @@ static void lesson_page(void)
  else if(lesson_action==CALIBRATE)payoff="REFERENCE CHECKED. MOUSTACHE RETIRED.";
  else payoff=plant.verified?"FISH NEWS: CHECKED, NOT JUST GUESSED!":"FISH NEWS: THE EVIDENCE SAYS MORE WORK.";
  graphics_text(10,49,payoff,1);
+#ifdef PLANT_ICON2
+  if(!gallery_current)
+#endif
+  {
  actor(65,93,kind,passed?2:1);action_icon(lesson_action,166,96,passed?3:2);
  if(passed)tick(220,97,3);else action_icon(INSPECT,220,97,2);
  if(lesson_action==REPAIR){
@@ -281,6 +300,7 @@ static void lesson_page(void)
  else if(lesson_action==CALIBRATE){graphics_line(199,123,209,128,2);graphics_line(209,128,219,123,2);graphics_line(209,128,209,140,1);}
  else{for(i=0;i<3;++i){graphics_box(143+i*43,117,25,22,1);tick(149+i*43,128,3);}}
  if(passed)for(i=0;i<3;++i)learning_star(142+i*53,69+(motion?(int)((anim+i)%3)*3:0));
+  }
  graphics_text(10,151,lesson_a,1);graphics_text(10,166,lesson_b,1);
  button(109,187,102,"CONTINUE");
 }

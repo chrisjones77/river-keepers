@@ -11,11 +11,16 @@ if a.target=='icon2':build=root/'build/qnx-icon2'
 ci=[find_tool('icon-ci'),'--socket',a.socket]
 def run(*args):
  s=subprocess.check_output(ci+list(args),text=True);print(s,end='');return s
+run('run','--timeout','20','mkdir /plant')
+if a.target=='icon2':
+ run('floppy-new')
+ for name in (build/'gallery_files').read_text().splitlines():
+  run('put','fd',str(build/name),'/'+name)
+  run('run','--timeout','30','copy 2:/'+name+' /plant/'+name)
 run('floppy-new')
 run('put','fd',str(root/'qnx/run'),'/run','--text')
 run('put','fd',str(build/'voices'),'/voices')
 run('put','fd',str(build/'songs'),'/songs')
-run('run','--timeout','20','mkdir /plant')
 if a.target=='icon2':
  for name in ('pumpart','titleart','mapart'):
   run('put','fd',str(build/name),'/'+name)

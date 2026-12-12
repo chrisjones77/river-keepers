@@ -10,13 +10,13 @@ ICON1 plays the one-bit band with synthesized voices. The native ICON2 build use
 screen, the station buildings are clickable on the illustrated map, and Quack
 helps you check three pump mounts for a wobble. At the pump station, bass rings
 under banjo rolls and mandolin chops, and Quack answers with sampled calls. The
-lab, blower and office each have their own picked tune. Turn music off to hear
+lab, blower house and shift office each have their own illustrated room and picked tune. Carry a sample through Ribbit’s lab, match Oxy’s blower capacity to the load, and give Post-Bot the evidence for the next shift. Turn music off to hear
 the short brushed chords used for action feedback outside the pump. Both
 executables use the same missions, characters and trackball challenges.
 
 ![River Keepers title running in the ICON1 emulator](docs/media/icon1-title.png)
 
-![Pump station in the native 16-colour ICON2 build](docs/media/icon2-pump.png)
+![Nine ICON2 emulator frames showing three station characters, the trackball tools, the evidence plot and the band at shift change](docs/media/icon2-crew.png)
 
 ## Pick it up with a coding agent
 

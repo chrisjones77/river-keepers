@@ -165,8 +165,20 @@ over all three mounts, then choose the loose bolt or **ALL OK**. Press
 
 The native renderer copies the backdrop on scene entry, then blits small
 cached poses directly to the 4-bit display. It saves the pixels beneath
-the cursor and uses precomputed masks for the packed cursor rows. Other
-stations retain the four-ink sprite renderer. Add `--inspect` to
+the cursor and uses precomputed masks for the packed cursor rows. The other rooms, tools, help and record screens, six feedback cards and both
+handoff outcomes use 23 additional view banks. Edit the indexed PNGs in
+`assets/icon2/` and run preparation to rebuild them with
+`qnx/icon2/gallery.py`. Only two banks (up to 31,040 bytes each) need to
+reside in guest memory at once. The game draws readings, selected settings,
+chart points, tool progress and outcome badges from the current shift.
+
+Run `qnx/test_guest.py --target icon2 --gallery --scenario 0` with Pillow
+installed to visit the guide, records, early handoff and pump mission. Use
+`--scenario 2 --grade 1` for the narrower sample route, capacity and calibration.
+The test drives the trackball and compares the guest framebuffer with indexed
+pixels from the corresponding asset bank. Use `--room lab`, `--room air`,
+`--room office` or `--room sample` with the cursor probe to measure those views.
+ Add `--inspect` to
 `qnx/test_cursor_latency.py` to run the 24-move test inside the challenge. Use `--title` or `--map`
 to measure those scenes.
 

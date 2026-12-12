@@ -251,6 +251,11 @@ static void work_page(void)
 {
  int i,j,a,v,expression;char b[48];
  graphics_clear();graphics_text(10,30,station_names[station],2);
+#ifdef PLANT_ICON2
+ if(gallery_current && station>0){
+  graphics_text(228,30,station==1?"RIBBIT":station==2?"OXY":"POST-BOT",1);
+ }else
+#endif
  if(station==0){
   graphics_text(231,30,"QUACK",1);
   flow_pipe(8,96,48,96);flow_pipe(120,96,218,96);pump(84,95,29);
