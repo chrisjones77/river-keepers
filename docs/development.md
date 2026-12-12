@@ -1,4 +1,7 @@
-# Standalone development
+# Building and testing River Keepers
+
+[Play an installed game](playing.md) · [ICON1 boot](#boot-and-compile) ·
+[ICON2 boot](#build-and-play-on-icon2) · [Recording](#capture-the-icon2-station-musicians)
 
 New here? The [ICON QNX Native C skill](https://github.com/chrisjones77/skills/tree/main/icon-qnx-native-c)
 provides historical toolchain, native task, graphics and audio guidance. Follow
@@ -28,6 +31,26 @@ python3 qnx/setup_toolchain.py --icon-cli /path/to/icon-cli \
 It refuses an existing output and checks the base checksum. It copies compiler
 programs/libraries into the private development disk, not into this repository.
 
+## Host setup
+
+From the repository root, with Clang, Make, Bash and Python 3.11 available, run
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements-dev.txt
+export ICON_CI=/absolute/path/to/icon-ci
+make check check-elks-ui check-retained check-band check-assets
+python3 qnx/prepare.py --target icon1
+python3 qnx/prepare.py --target icon2
+```
+
+Preparation preprocesses the shared C sources with Clang and translates them
+into separate Quantum C compilation units. It also packs each target's assets.
+The generated directories are `build/qnx` and `build/qnx-icon2`. Keep disk
+images and recordings you want to save outside `build/` because `make clean`
+removes that entire directory.
+
 ## Boot and compile
 
 Start the emulator separately (replace the example paths):
@@ -42,10 +65,17 @@ In another terminal, use `icon-ci --socket /tmp/river-keepers.sock` with `power 
 credentials for your disk. Consult the installed client's help for exact syntax.
 Use an ordinary workstation text console with no competing graphical app.
 
-Install `requirements-dev.txt` in a host virtual environment and ensure Clang is
-on PATH. Run the prepare/build/install commands in the main README from the
-repository root. They compile inside the guest using Quantum C; host tests are
-not a substitute. Full builds are the default. Use `--incremental` only when the
+From the repository root, compile on the fileserver and install on its disk.
+
+```sh
+make icon1
+python3 qnx/install.py --target icon1
+python3 qnx/test_guest.py --target icon1 --scenario 0 --output build/icon1/mission
+```
+
+The build creates scratch floppies and writes to `/tmp`. Installation replaces
+the game under `/plant`. Use separate disk copies because both targets install
+to the same guest path. The mission test starts and quits the game itself. Full builds are the default. Use `--incremental` only when the
 same live guest still has matching objects and headers.
 
 After a clean game exit, save a new private image with:
@@ -114,10 +144,42 @@ cargo build --release -p icon-cli --bins
 Use this build's `target/release/icon-cli` to start the server. The change
 maps physical button presses into guest console characters. Trackball
 movement, hit testing and the challenge itself execute in the guest.
-Start the 1 MiB fileserver as above on `/tmp/river-keepers-icon2.sock`.
-Power and log in to fileserver slot 0. On that socket run
-`icon2 0 on 24 video`, `idle 100`, then use `icon2-type 0` to log in
-at the workstation. The ICON2 and fileserver have independent slot numbering.
+Start the patched server from the emulator checkout in one terminal.
+
+```sh
+target/release/icon-cli serve --socket /tmp/river-keepers-icon2.sock \
+  --rom /path/to/rom.bin --hd /path/to/river-keepers-icon2-dev.img \
+  --workstations 0 --ram-kb 1024
+```
+
+In another terminal, return to River Keepers and activate the host environment.
+Use the matching client. The following assumes the emulator's default fileserver
+login. Use the credentials for your disk if they differ.
+
+```sh
+export ICON_CI=/absolute/path/to/icon-emu/target/release/icon-ci
+socket=/tmp/river-keepers-icon2.sock
+"$ICON_CI" --socket "$socket" power 0
+"$ICON_CI" --socket "$socket" idle 30
+"$ICON_CI" --socket "$socket" login 0
+"$ICON_CI" --socket "$socket" icon2 0 on 24 video
+"$ICON_CI" --socket "$socket" idle 100
+"$ICON_CI" --socket "$socket" icon2-screenshot 0 "$PWD/build/login.ppm"
+```
+
+Check the login prompt in the screenshot. Send the workstation user name
+with `icon2-type 0 'USERNAME\r'`, advance with `idle 2`, then do the same
+for the password and allow the shell to start. Prefix each command with
+`"$ICON_CI" --socket "$socket"`. The fileserver and ICON2 each use slot 0
+in separate device lists. Node 24 is the workstation's network address.
+
+The CLI server runs headlessly. Its `idle` command advances guest time.
+Use it for builds, scripted input and captures. For hands-on play, save the
+installed image with `hd-save`, then open a copy in a graphical emulator
+built with the same ACTION mapping. Configure the fileserver and a network
+ICON2 Video workstation, boot the server first and sign in on the workstation.
+The tested game disk is a fileserver image. Selecting standalone ICON2 asks
+for a different boot arrangement.
 
 With the Python requirements installed, run:
 
@@ -178,7 +240,7 @@ installed to visit the guide, records, early handoff and pump mission. Use
 The test drives the trackball and compares the guest framebuffer with indexed
 pixels from the corresponding asset bank. Use `--room lab`, `--room air`,
 `--room office` or `--room sample` with the cursor probe to measure those views.
- Add `--inspect` to
+Add `--inspect` to
 `qnx/test_cursor_latency.py` to run the 24-move test inside the challenge. Use `--title` or `--map`
 to measure those scenes.
 

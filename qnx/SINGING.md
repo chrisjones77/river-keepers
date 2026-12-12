@@ -1,5 +1,8 @@
 # Native singing band prototype
 
+This page describes the ICON1 edition. For the ICON2 sampled audio and
+16-colour renderer, see the [ICON2 guide](../docs/development.md#build-and-play-on-icon2).
+
 Five original two-second scat calls use the ICON's TMS5220 through QNX Speech
 Administrator. The one-bit speaker supplies an independent accompaniment. The
 speech chip sings one part at a time; the speaker remains monophonic too.

@@ -1,5 +1,8 @@
 # Native QNX 2 tasks
 
+This page describes the ICON1 edition. For the ICON2 sampled audio and
+16-colour renderer, see the [ICON2 guide](../docs/development.md#build-and-play-on-icon2).
+
 River Keepers uses four application processes, created with the native `fork`
 service. The existing QNX Speech Administrator remains a separate OS-owned service.
 No Linux/ELKS services or modern Neutrino APIs are used by this build.

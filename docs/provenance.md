@@ -132,3 +132,30 @@ enabled, 24 moves in each scene gave these times to a visible cursor.
 | Blower house | 132 ms | 198 ms |
 | Office | 99 ms | 165 ms |
 | Sample route | 132 ms | 198 ms |
+
+## ICON2 station musicians
+
+The strip in the README uses three cropped frames from the station-band
+emulator recording. Its captions sit outside the guest screen. The soundtrack
+uses the guest DAC recording with loudness normalization and short fades at
+the edits. The character instruments illustrate the existing station music.
+
+The gauge mission capture at `6cd8add` exercised a spilled sample, a low
+capacity setting and a misplaced graph reading. The capture compared the
+displayed pixels with the generated poses. Each player's six-bit mask reached
+63, covering all four playing positions, a celebration and a retry. The
+motion-off and tune-off probes each returned the resting pose. The shift ended
+at tick 10 with five challenge wins, three retries, a verified handoff and
+zero input overflows. Both child tasks joined. A separate rapid pump run
+passed after returning from the lab to the pump.
+
+| Station | Moves | Median guest time to visible pointer | Maximum |
+| --- | ---: | ---: | ---: |
+| Ribbit's lab | 24 | 148.45 ms | 198 ms |
+| Oxy's blower house | 24 | 132 ms | 198 ms |
+| Post-Bot's office | 24 | 165 ms | 198 ms |
+
+These measurements include the framebuffer polling interval. The probe
+measures movement in an open room. Loading a new performer also requires
+disk reads. See [capture directions](development.md#capture-the-icon2-station-musicians)
+to repeat the recording and pose checks.
