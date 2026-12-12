@@ -1,36 +1,79 @@
 #!/usr/bin/env python3
+"""Install and read back the native payload on a running development guest."""
+import argparse
+from pathlib import Path
+import subprocess
+import tempfile
+
 from cli_tools import find_tool
-"""Install the native payload into the running TASK COPY of the QNX disk.
-Uses a fresh scratch floppy. Does not touch the original host disk image.
-"""
-import argparse,pathlib,subprocess
-root=pathlib.Path(__file__).resolve().parents[1];build=root/'build/qnx'
-p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');a=p.parse_args()
-a.socket=a.socket or ('/tmp/river-keepers.sock' if a.target=='icon1' else '/tmp/river-keepers-icon2.sock')
-if a.target=='icon2':build=root/'build/qnx-icon2'
-ci=[find_tool('icon-ci'),'--socket',a.socket]
-def run(*args):
- s=subprocess.check_output(ci+list(args),text=True);print(s,end='');return s
-run('run','--timeout','20','mkdir /plant')
-if a.target=='icon2':
- run('floppy-new')
- for name in (build/'gallery_files').read_text().splitlines():
-  run('put','fd',str(build/name),'/'+name)
-  run('run','--timeout','30','copy 2:/'+name+' /plant/'+name)
-run('floppy-new')
-run('put','fd',str(root/'qnx/run'),'/run','--text')
-run('put','fd',str(build/'voices'),'/voices')
-run('put','fd',str(build/'songs'),'/songs')
-if a.target=='icon2':
- for name in ('pumpart','titleart','mapart','bandlab','bandair','bandoffice'):
-  run('put','fd',str(build/name),'/'+name)
-  run('run','--timeout','30','copy 2:/'+name+' /plant/'+name)
- run('put','fd',str(build/'pumpband'),'/pumpband')
- run('run','--timeout','30','copy 2:/pumpband /plant/pumpband')
-run('run','--timeout','20','copy /tmp/plant /plant/plant')
-run('run','--timeout','20','copy 2:/voices /plant/voices')
-run('run','--timeout','20','copy 2:/songs /plant/songs')
-run('run','--timeout','20','copy 2:/run /plant/run')
-run('run','--timeout','20','copy /plant/plant 2:/plant')
-run('get','fd','/plant',str(build/'plant'))
-print('On a logged-in workstation: sh /plant/run')
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--socket')
+parser.add_argument('--target', choices=('icon1', 'icon2'), default='icon1')
+args = parser.parse_args()
+icon2 = args.target == 'icon2'
+build = root / ('build/qnx-icon2' if icon2 else 'build/qnx')
+socket = args.socket or ('/tmp/river-keepers-icon2.sock' if icon2 else '/tmp/river-keepers.sock')
+client = [find_tool('icon-ci'), '--socket', socket]
+
+
+def run(*words):
+    return subprocess.check_output([*client, *words], text=True).strip()
+
+
+def copy_guest(source, destination):
+    # The CLI can return success even when the guest shell printed a copy error.
+    message = run('run', '--timeout', '30', f'copy {source} {destination}')
+    if message:
+        raise SystemExit(f'Copy failed ({source} to {destination}): {message}')
+
+
+def read_back(source, destination, text=False):
+    # Ask QNX itself to read the file, including any cached writes. Use a
+    # fresh filename on the scratch disk so an old copy cannot pass the check.
+    name = '/' + destination.name
+    copy_guest(source, '2:' + name)
+    run('get', 'fd', name, destination, *(['--text'] if text else []))
+    return destination.read_bytes()
+
+
+def install_group(names, scratch):
+    run('floppy-new')
+    for name in names:
+        text = name == 'run'
+        source = root / 'qnx/run' if text else build / name
+        run('put', 'fd', source, '/' + name, *(['--text'] if text else []))
+        copy_guest('2:/' + name, '/plant/' + name)
+    run('floppy-new')
+    for name in names:
+        source = root / 'qnx/run' if name == 'run' else build / name
+        if read_back('/plant/' + name, scratch / name, name == 'run') != source.read_bytes():
+            raise SystemExit(f'Verification failed for /plant/{name}')
+    print(f'Verified {len(names)} files', flush=True)
+
+
+assets = ['run', 'voices', 'songs']
+views = []
+if icon2:
+    views = (build / 'gallery_files').read_text().splitlines()
+    assets.extend(['pumpart', 'titleart', 'mapart', 'bandlab', 'bandair', 'bandoffice', 'pumpband'])
+for name in views + assets:
+    if name != 'run' and not (build / name).is_file():
+        raise SystemExit(f'Missing {build / name}. Prepare {args.target} first.')
+
+with tempfile.TemporaryDirectory(dir=build) as directory:
+    scratch = Path(directory)
+    run('floppy-new')
+    executable = read_back('/tmp/plant', scratch / 'original')
+    if not executable:
+        raise SystemExit('Empty /tmp/plant. Build the guest first.')
+    run('run', '--timeout', '20', 'mkdir /plant')
+    if views:
+        install_group(views, scratch)
+    install_group(assets, scratch)
+    copy_guest('/tmp/plant', '/plant/plant')
+    if read_back('/plant/plant', scratch / 'plant') != executable:
+        raise SystemExit('Verification failed for /plant/plant')
+    (scratch / 'plant').replace(build / 'plant')
+print('Verified /plant/plant. On a logged-in workstation: sh /plant/run')

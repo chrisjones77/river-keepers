@@ -312,7 +312,16 @@ static int read_pointer(void)
   if(pointer_x>319)pointer_x=319;
  if(pointer_y<24)pointer_y=24;
   if(pointer_y>239)pointer_y=239;
- if(pointer_x!=ox||pointer_y!=oy){if(challenge>=0)challenge_motion(ox,oy);return 1;}
+ if(pointer_x!=ox||pointer_y!=oy){
+#ifdef PLANT_ICON2
+  if(page==2 && map_segment){
+   int hover=art_map_target();
+   if(hover>=0){station=hover;tool=0;}
+  }
+#endif
+  if(challenge>=0)challenge_motion(ox,oy);
+  return 1;
+ }
  return 0;
 }
 

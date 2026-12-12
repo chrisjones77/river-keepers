@@ -3,7 +3,8 @@ from cli_tools import find_tool
 """Play real QNX guest challenges with trackball movement and ACTION clicks.
 No in-game state injection. Requires a logged-in workstation, slot 1.
 """
-import subprocess,pathlib,argparse,json,re,wave
+import subprocess,pathlib,argparse,json,re,wave,secrets
+from contextlib import ExitStack
 root=pathlib.Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser();p.add_argument('--socket');p.add_argument('--grade',type=int,default=0);p.add_argument('--scenario',type=int,default=0);p.add_argument('--rapid',action='store_true');p.add_argument('--music-off',action='store_true',help='check ICON2 action cues with the tune muted');p.add_argument('--output',default='build/qnx-rtos/evidence');p.add_argument('--target',choices=('icon1','icon2'),default='icon1');p.add_argument('--gallery',action='store_true',help='visit and verify illustrated ICON2 views');a=p.parse_args()
 if a.gallery and a.target!='icon2':p.error('--gallery requires --target icon2')
@@ -82,64 +83,105 @@ def station(n,tool):
  if n:check_view(('','LAB','AIR','OFFICE')[n])
  shot('station'+str(n));click(44+tool*77,185)
 def lesson(name):check_view("LESSON_"+name);click(160,195)
-if a.target=='icon2':
- import secrets
- receipt_file='/tmp/rk'+secrets.token_hex(4)
- cmd('type','1','stty -edit -echo\\r');idle(1)
- audio_file=wave.open(str(out/'pump.wav'),'wb')
- cmd('icon2-audio','0','start')
- # Give the segmented PCM bank time to load. Drain capture during startup.
- cmd('type','1',f'/plant/plant >{receipt_file}\\r');idle(8);idle(7)
-else:cmd('type','1','sh /plant/run\\r');idle(7)
-if a.target=='icon2':idle(5)
-if a.music_off:key('t')
-if a.grade:click(270,215)
-click(160,215)
-if a.gallery and a.scenario==0:
- for shortcut,name in [('1','HELP'),('l','WATER'),('3','INCIDENT'),('4','TREND'),('5','AUDIT'),('a','COSTS'),('h','REVIEW')]:
-  key(shortcut);check_view(name)
- key('r')
-for i in range(a.scenario):key('n')
-print('Testing grade',a.grade,'scenario',a.scenario,flush=True)
-station(0,0)
-# Deliberate early guess must fail without granting an inspection.
-bolts,ybolt=((124,196,268),152) if a.target=="icon2" else ((80,160,240),103)
-click(bolts[1],ybolt)
-for xx in bolts:move(xx,ybolt,0.15 if a.rapid else 2.5)
-shot('inspect')
-click(bolts[1] if a.scenario==0 else 160,ybolt if a.scenario==0 else 172);lesson("INSPECT")
-print('inspection completed',flush=True)
-station(1,0);check_view('SAMPLE_HARD' if a.grade else 'SAMPLE')
-# A direct crossing must reject the contaminated sample, then retry cleanly.
-click(38,120);move(279,120)
-click(38,120)
-for pt in [(110,120),(110,80),(215,80),(215,120),(279,120)]:move(*pt,delay=0.15 if a.rapid else 2.5)
-shot('sample');click(279,120);lesson("SAMPLE")
-print('sample completed',flush=True)
-if a.scenario==0:
- station(0,1);check_view("REPAIR");click(40,143)
- for pt in [(90,111),(160,83),(230,111)]:click(*pt)
- lesson("REPAIR")
-else:
- station(2,0);check_view("ADJUST");click(60,125);click(160,172) # deliberately insufficient capacity
- click(260,125);shot('capacity');click(160,172);lesson('ADJUST')
-if a.scenario==2:
- station(1,1);check_view("CALIBRATE");click(206,125);shot('calibration');click(160,172);lesson('CALIBRATE')
-print('repair/adjust completed',flush=True)
-station(1,2);check_view("VERIFY")
-flow=[49,85,73][a.scenario]
-for xx in (80,160,240):click(xx,172-flow)
-shot('verify');click(85,190);lesson('VERIFY')
-station(3,2) # document
-click(275,185) # finish
-check_view('REWARD');shot('reward')
-key('q');idle(2)
-if a.target=='icon2':
- drain_audio();audio_file.close();audio_file=None
- cmd('type','1','stty +edit +echo\\r');idle(1)
+def stop_game():
+ # Cleanup must also work when the capture or audio drain itself failed.
+ cmd('type','1','q')
+ cmd('idle','4.5')
+
+def restore_console():
+ cmd('type','1','stty +edit +echo\\r')
+ cmd('idle','1')
+
+def collect_receipt():
+ global receipt
  receipt=cmd('run','cat '+receipt_file)
  cmd('run','rm '+receipt_file)
-else:receipt=cmd('screen','1')
+
+def check_navigation():
+ from PIL import Image
+ def strip(name,top,bottom):
+  path=out/(name+'.ppm')
+  cmd('screenshot','1',str(path))
+  with Image.open(path) as image:
+   return image.crop((0,top*2,640,bottom*2)).tobytes()
+ move(62,142)
+ lab=strip('hover-lab',205,216)
+ move(64,70)
+ assert strip('hover-pump',205,216)!=lab,'station hover did not change'
+ key(']')
+ assert strip('keyboard-lab',205,216)==lab,'pointer overrode keyboard selection'
+ key(' ')
+ check_view('LAB')
+ key('2')
+ click(64,70)
+ # Returning from a musician also reloads the pump backdrop from disk.
+ idle(6)
+ normal=strip('pump-prompt',205,216)
+ key('p')
+ assert strip('pump-rejected',205,216)!=normal,'missing repair explanation'
+ key(']')
+ assert strip('pump-cleared',205,216)==normal,'stale repair explanation'
+ key('2')
+
+with ExitStack() as cleanup:
+ if a.target=='icon2':
+  receipt_file='/tmp/rk'+secrets.token_hex(4)
+  cleanup.callback(restore_console)
+  cmd('type','1','stty -edit -echo\\r');idle(1)
+  audio_file=cleanup.enter_context(wave.open(str(out/'pump.wav'),'wb'))
+  cmd('icon2-audio','0','start')
+  cmd('type','1',f'/plant/plant >{receipt_file}\\r')
+  cleanup.callback(collect_receipt)
+  cleanup.callback(stop_game)
+  idle(8);idle(7);idle(5)
+ else:
+  cmd('type','1','sh /plant/run\\r')
+  cleanup.callback(stop_game)
+  idle(7)
+ if a.music_off:key('t')
+ if a.grade:click(270,215)
+ click(160,215)
+ if a.gallery and a.scenario==0:
+  for shortcut,name in [('1','HELP'),('l','WATER'),('3','INCIDENT'),('4','TREND'),('5','AUDIT'),('a','COSTS'),('h','REVIEW')]:
+   key(shortcut);check_view(name)
+  key('r')
+  check_navigation()
+ for i in range(a.scenario):key('n')
+ print('Testing grade',a.grade,'scenario',a.scenario,flush=True)
+ station(0,0)
+ # Deliberate early guess must fail without granting an inspection.
+ bolts,ybolt=((124,196,268),152) if a.target=="icon2" else ((80,160,240),103)
+ click(bolts[1],ybolt)
+ for xx in bolts:move(xx,ybolt,0.15 if a.rapid else 2.5)
+ shot('inspect')
+ click(bolts[1] if a.scenario==0 else 160,ybolt if a.scenario==0 else 172);lesson("INSPECT")
+ print('inspection completed',flush=True)
+ station(1,0);check_view('SAMPLE_HARD' if a.grade else 'SAMPLE')
+ # A direct crossing must reject the contaminated sample, then retry cleanly.
+ click(38,120);move(279,120)
+ click(38,120)
+ for pt in [(110,120),(110,80),(215,80),(215,120),(279,120)]:move(*pt,delay=0.15 if a.rapid else 2.5)
+ shot('sample');click(279,120);lesson("SAMPLE")
+ print('sample completed',flush=True)
+ if a.scenario==0:
+  station(0,1);check_view("REPAIR");click(40,143)
+  for pt in [(90,111),(160,83),(230,111)]:click(*pt)
+  lesson("REPAIR")
+ else:
+  station(2,0);check_view("ADJUST");click(60,125);click(160,172) # deliberately insufficient capacity
+  click(260,125);shot('capacity');click(160,172);lesson('ADJUST')
+ if a.scenario==2:
+  station(1,1);check_view("CALIBRATE");click(206,125);shot('calibration');click(160,172);lesson('CALIBRATE')
+ print('repair/adjust completed',flush=True)
+ station(1,2);check_view("VERIFY")
+ flow=[49,85,73][a.scenario]
+ for xx in (80,160,240):click(xx,172-flow)
+ shot('verify');click(85,190);lesson('VERIFY')
+ station(3,2) # document
+ click(275,185) # finish
+ check_view('REWARD');shot('reward')
+ if audio_file:drain_audio()
+if a.target=='icon1':receipt=cmd('screen','1')
 if a.gallery:
  players=re.search(r'PLAYERS lab=(\d+) air=(\d+) office=(\d+)',receipt)
  assert players, 'missing crew animation receipt'

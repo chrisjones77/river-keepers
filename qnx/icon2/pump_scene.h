@@ -3,7 +3,7 @@
 static int art_page,art_phase=-1,art_marks,art_level,art_tune,art_sound,art_tool;
 static int art_voice,art_old_x,art_old_y,art_left,art_top,art_w,art_h;
 static unsigned char art_under[14][6],art_row[6];
-static char art_hint[56];
+static char art_hint[56],art_notice[80];
 
 static void art_patch(unsigned segment,unsigned src,int x,int y,int w,int h,int frame){
  int row;
@@ -46,7 +46,7 @@ static void art_controls(void){
  erase_rows(162,78);
  if(page==6){
   tool_strip();
-  graphics_text(10,207,"QUACK'S WORKSHOP / CHOOSE A TOOL",2);
+  graphics_text(10,207,notice_error?notice:"QUACK'S WORKSHOP / CHOOSE A TOOL",2);
  }else{
   button(112,164,96,"ALL OK");
   for(i=0;i<3;++i){
@@ -70,7 +70,7 @@ static int art_touches(int x,int y,int w,int h){
 static void art_render(void){
  int entry=page!=art_page;
  int phase=motion?(int)(anim%4):0;
- int changed=entry || revealed!=art_marks || level!=art_level ||
+ int changed=entry || strcmp(art_notice,notice_error?notice:"") || revealed!=art_marks || level!=art_level ||
   music_enabled!=art_tune || sound_enabled!=art_sound || tool!=art_tool || strcmp(task_hint,art_hint);
  int animate=entry || phase!=art_phase || revealed!=art_marks;
  int header=entry || voice_id!=art_voice;
@@ -95,6 +95,7 @@ static void art_render(void){
   graphics_damage(0,0,320,18);art_voice=voice_id;
  }
  if(changed){
+  strcpy(art_notice,notice_error?notice:"");
   art_controls();strcpy(art_hint,task_hint);art_level=level;art_tune=music_enabled;
   art_sound=sound_enabled;art_tool=tool;
  }
@@ -120,8 +121,7 @@ static int tour_target=-2,tour_jam=-1;
 static void art_tour(void){
  int title=page==0,tag=title?1:2;
  int entry=art_page!=tag;
- int hover=title?-1:art_map_target();
- int target=hover<0?station:hover;
+ int target=station;
  int phase=motion?(title?(music_enabled && sound_enabled && music_sounding?(music_step&3):0):anim%4):0;
  int controls=entry || level!=art_level || music_enabled!=art_tune ||
   title_jam!=tour_jam || sound_enabled!=art_sound;
