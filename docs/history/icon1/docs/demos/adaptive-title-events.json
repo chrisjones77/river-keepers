@@ -1,0 +1,668 @@
+{
+  "duration": 382,
+  "events": [
+    {
+      "at": 100,
+      "keys": "root\r",
+      "caption": "Login"
+    },
+    {
+      "at": 104,
+      "keys": "./plant\r",
+      "caption": "Launch"
+    },
+    {
+      "at": 115,
+      "keys": "",
+      "mouse": [
+        0,
+        94
+      ],
+      "caption": "Let's play"
+    },
+    {
+      "at": 116,
+      "keys": "",
+      "click": true,
+      "caption": "Let's play"
+    },
+    {
+      "at": 124,
+      "keys": "",
+      "mouse": [
+        -272,
+        14
+      ],
+      "caption": "River map"
+    },
+    {
+      "at": 125,
+      "keys": "",
+      "click": true,
+      "caption": "River map"
+    },
+    {
+      "at": 128,
+      "keys": "",
+      "mouse": [
+        40,
+        -138
+      ],
+      "caption": "Station 0"
+    },
+    {
+      "at": 129,
+      "keys": "",
+      "click": true,
+      "caption": "Station 0"
+    },
+    {
+      "at": 139,
+      "keys": "",
+      "mouse": [
+        -40,
+        138
+      ],
+      "caption": "River map"
+    },
+    {
+      "at": 140,
+      "keys": "",
+      "click": true,
+      "caption": "River map"
+    },
+    {
+      "at": 143,
+      "keys": "",
+      "mouse": [
+        192,
+        -138
+      ],
+      "caption": "Station 1"
+    },
+    {
+      "at": 144,
+      "keys": "",
+      "click": true,
+      "caption": "Station 1"
+    },
+    {
+      "at": 154,
+      "keys": "",
+      "mouse": [
+        -192,
+        138
+      ],
+      "caption": "River map"
+    },
+    {
+      "at": 155,
+      "keys": "",
+      "click": true,
+      "caption": "River map"
+    },
+    {
+      "at": 158,
+      "keys": "",
+      "mouse": [
+        344,
+        -138
+      ],
+      "caption": "Station 2"
+    },
+    {
+      "at": 159,
+      "keys": "",
+      "click": true,
+      "caption": "Station 2"
+    },
+    {
+      "at": 169,
+      "keys": "",
+      "mouse": [
+        -344,
+        138
+      ],
+      "caption": "River map"
+    },
+    {
+      "at": 170,
+      "keys": "",
+      "click": true,
+      "caption": "River map"
+    },
+    {
+      "at": 173,
+      "keys": "",
+      "mouse": [
+        496,
+        -138
+      ],
+      "caption": "Station 3"
+    },
+    {
+      "at": 174,
+      "keys": "",
+      "click": true,
+      "caption": "Station 3"
+    },
+    {
+      "at": 184,
+      "keys": "",
+      "mouse": [
+        -496,
+        138
+      ],
+      "caption": "River map"
+    },
+    {
+      "at": 185,
+      "keys": "",
+      "click": true,
+      "caption": "River map"
+    },
+    {
+      "at": 188,
+      "keys": "",
+      "mouse": [
+        40,
+        -138
+      ],
+      "caption": "Station 0"
+    },
+    {
+      "at": 189,
+      "keys": "",
+      "click": true,
+      "caption": "Station 0"
+    },
+    {
+      "at": 199,
+      "keys": "",
+      "mouse": [
+        -8,
+        95
+      ],
+      "caption": "Inspect"
+    },
+    {
+      "at": 200,
+      "keys": "",
+      "click": true,
+      "caption": "Inspect"
+    },
+    {
+      "at": 204,
+      "keys": "",
+      "mouse": [
+        80,
+        -82
+      ],
+      "caption": "Trackball"
+    },
+    {
+      "at": 206,
+      "keys": "",
+      "mouse": [
+        160,
+        0
+      ],
+      "caption": "Trackball"
+    },
+    {
+      "at": 208,
+      "keys": "",
+      "mouse": [
+        160,
+        0
+      ],
+      "caption": "Trackball"
+    },
+    {
+      "at": 210,
+      "keys": "",
+      "mouse": [
+        -160,
+        0
+      ],
+      "caption": "Loose bolt"
+    },
+    {
+      "at": 211,
+      "keys": "",
+      "click": true,
+      "caption": "Loose bolt"
+    },
+    {
+      "at": 214,
+      "keys": "",
+      "mouse": [
+        -20,
+        92
+      ],
+      "caption": "Observed problem"
+    },
+    {
+      "at": 215,
+      "keys": "",
+      "click": true,
+      "caption": "Observed problem"
+    },
+    {
+      "at": 225,
+      "keys": "",
+      "mouse": [
+        -252,
+        33
+      ],
+      "caption": "River map"
+    },
+    {
+      "at": 226,
+      "keys": "",
+      "click": true,
+      "caption": "River map"
+    },
+    {
+      "at": 229,
+      "keys": "",
+      "mouse": [
+        192,
+        -138
+      ],
+      "caption": "Station 1"
+    },
+    {
+      "at": 230,
+      "keys": "",
+      "click": true,
+      "caption": "Station 1"
+    },
+    {
+      "at": 240,
+      "keys": "",
+      "mouse": [
+        -160,
+        95
+      ],
+      "caption": "Sample"
+    },
+    {
+      "at": 241,
+      "keys": "",
+      "click": true,
+      "caption": "Sample"
+    },
+    {
+      "at": 244,
+      "keys": "",
+      "mouse": [
+        -4,
+        -65
+      ],
+      "caption": "Carry sample"
+    },
+    {
+      "at": 245,
+      "keys": "",
+      "click": true,
+      "caption": "Carry sample"
+    },
+    {
+      "at": 248,
+      "keys": "",
+      "mouse": [
+        144,
+        0
+      ],
+      "caption": "Trackball"
+    },
+    {
+      "at": 250,
+      "keys": "",
+      "mouse": [
+        0,
+        -40
+      ],
+      "caption": "Trackball"
+    },
+    {
+      "at": 252,
+      "keys": "",
+      "mouse": [
+        210,
+        0
+      ],
+      "caption": "Trackball"
+    },
+    {
+      "at": 254,
+      "keys": "",
+      "mouse": [
+        0,
+        40
+      ],
+      "caption": "Trackball"
+    },
+    {
+      "at": 256,
+      "keys": "",
+      "mouse": [
+        128,
+        0
+      ],
+      "caption": "Clean sample"
+    },
+    {
+      "at": 257,
+      "keys": "",
+      "click": true,
+      "caption": "Clean sample"
+    },
+    {
+      "at": 260,
+      "keys": "",
+      "mouse": [
+        -258,
+        75
+      ],
+      "caption": "Evidence"
+    },
+    {
+      "at": 261,
+      "keys": "",
+      "click": true,
+      "caption": "Evidence"
+    },
+    {
+      "at": 266,
+      "keys": "",
+      "mouse": [
+        -252,
+        33
+      ],
+      "caption": "River map"
+    },
+    {
+      "at": 267,
+      "keys": "",
+      "click": true,
+      "caption": "River map"
+    },
+    {
+      "at": 270,
+      "keys": "",
+      "mouse": [
+        40,
+        -138
+      ],
+      "caption": "Station 0"
+    },
+    {
+      "at": 271,
+      "keys": "",
+      "click": true,
+      "caption": "Station 0"
+    },
+    {
+      "at": 281,
+      "keys": "",
+      "mouse": [
+        146,
+        95
+      ],
+      "caption": "Repair"
+    },
+    {
+      "at": 282,
+      "keys": "",
+      "click": true,
+      "caption": "Repair"
+    },
+    {
+      "at": 285,
+      "keys": "",
+      "mouse": [
+        -154,
+        -42
+      ],
+      "caption": "Wrench"
+    },
+    {
+      "at": 286,
+      "keys": "",
+      "click": true,
+      "caption": "Wrench"
+    },
+    {
+      "at": 289,
+      "keys": "",
+      "mouse": [
+        100,
+        -32
+      ],
+      "caption": "Tighten"
+    },
+    {
+      "at": 290,
+      "keys": "",
+      "click": true,
+      "caption": "Tighten"
+    },
+    {
+      "at": 293,
+      "keys": "",
+      "mouse": [
+        140,
+        -28
+      ],
+      "caption": "Tighten"
+    },
+    {
+      "at": 294,
+      "keys": "",
+      "click": true,
+      "caption": "Tighten"
+    },
+    {
+      "at": 297,
+      "keys": "",
+      "mouse": [
+        140,
+        28
+      ],
+      "caption": "Tighten"
+    },
+    {
+      "at": 298,
+      "keys": "",
+      "click": true,
+      "caption": "Tighten"
+    },
+    {
+      "at": 301,
+      "keys": "",
+      "mouse": [
+        -160,
+        84
+      ],
+      "caption": "Changed - test next"
+    },
+    {
+      "at": 302,
+      "keys": "",
+      "click": true,
+      "caption": "Changed - test next"
+    },
+    {
+      "at": 312,
+      "keys": "",
+      "mouse": [
+        88,
+        -10
+      ],
+      "caption": "Verify"
+    },
+    {
+      "at": 313,
+      "keys": "",
+      "click": true,
+      "caption": "Verify"
+    },
+    {
+      "at": 316,
+      "keys": "",
+      "mouse": [
+        -228,
+        -62
+      ],
+      "caption": "Plot flow"
+    },
+    {
+      "at": 317,
+      "keys": "",
+      "click": true,
+      "caption": "Plot flow"
+    },
+    {
+      "at": 320,
+      "keys": "",
+      "mouse": [
+        160,
+        0
+      ],
+      "caption": "Plot flow"
+    },
+    {
+      "at": 321,
+      "keys": "",
+      "click": true,
+      "caption": "Plot flow"
+    },
+    {
+      "at": 324,
+      "keys": "",
+      "mouse": [
+        160,
+        0
+      ],
+      "caption": "Plot flow"
+    },
+    {
+      "at": 325,
+      "keys": "",
+      "click": true,
+      "caption": "Plot flow"
+    },
+    {
+      "at": 328,
+      "keys": "",
+      "mouse": [
+        -340,
+        66
+      ],
+      "caption": "Within capacity"
+    },
+    {
+      "at": 329,
+      "keys": "",
+      "click": true,
+      "caption": "Within capacity"
+    },
+    {
+      "at": 332,
+      "keys": "",
+      "mouse": [
+        160,
+        6
+      ],
+      "caption": "Verified"
+    },
+    {
+      "at": 333,
+      "keys": "",
+      "click": true,
+      "caption": "Verified"
+    },
+    {
+      "at": 343,
+      "keys": "",
+      "mouse": [
+        -252,
+        33
+      ],
+      "caption": "River map"
+    },
+    {
+      "at": 344,
+      "keys": "",
+      "click": true,
+      "caption": "River map"
+    },
+    {
+      "at": 347,
+      "keys": "",
+      "mouse": [
+        496,
+        -138
+      ],
+      "caption": "Station 3"
+    },
+    {
+      "at": 348,
+      "keys": "",
+      "click": true,
+      "caption": "Station 3"
+    },
+    {
+      "at": 358,
+      "keys": "",
+      "mouse": [
+        -156,
+        95
+      ],
+      "caption": "Leave note"
+    },
+    {
+      "at": 359,
+      "keys": "",
+      "click": true,
+      "caption": "Leave note"
+    },
+    {
+      "at": 362,
+      "keys": "",
+      "mouse": [
+        154,
+        0
+      ],
+      "caption": "Finish"
+    },
+    {
+      "at": 363,
+      "keys": "",
+      "click": true,
+      "caption": "Finish"
+    },
+    {
+      "at": 373,
+      "keys": "",
+      "mouse": [
+        38,
+        43
+      ],
+      "caption": "Quit"
+    },
+    {
+      "at": 374,
+      "keys": "",
+      "click": true,
+      "caption": "Quit"
+    },
+    {
+      "at": 377,
+      "keys": "sync\r",
+      "caption": "Save"
+    }
+  ]
+}

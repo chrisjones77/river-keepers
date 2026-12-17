@@ -1,0 +1,7 @@
+{
+  "reference": "Approved retro-DTP Print Shop sketch",
+  "runtime": "Original authored drawing primitives and existing game glyphs, not a screenshot substitution",
+  "visual_review": "Actual v7 emulator frame and 8-frame contact sheet inspected. Required words readable; hat no longer touches subtitle; distinct tail, muzzle, teeth, banjo and bridge.",
+  "animation": "Note-clock-driven hand and string glints; four poses recovered in capture. Muted hand and reduced-motion freeze verified.",
+  "limits": "512 KB ICON; no hardware or emulator core modification"
+}

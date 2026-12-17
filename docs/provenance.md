@@ -159,3 +159,7 @@ These measurements include the framebuffer polling interval. The probe
 measures movement in an open room. Loading a new performer also requires
 disk reads. See [capture directions](development.md#capture-the-icon2-station-musicians)
 to repeat the recording and pose checks.
+
+## Early development
+
+[ICON1 design notes, demos, probes and QNX source history](history/icon1/)

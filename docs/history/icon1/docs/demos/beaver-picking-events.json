@@ -1,0 +1,190 @@
+{
+  "duration": 223,
+  "events": [
+    {
+      "at": 100,
+      "keys": "root\r",
+      "caption": "Login"
+    },
+    {
+      "at": 104,
+      "keys": "./plant\r",
+      "caption": "Launch"
+    },
+    {
+      "at": 120,
+      "keys": "t",
+      "caption": "Music mute: picking rests"
+    },
+    {
+      "at": 124,
+      "keys": "t",
+      "caption": "Resume picking"
+    },
+    {
+      "at": 134,
+      "keys": "m",
+      "caption": "Reduced motion"
+    },
+    {
+      "at": 138,
+      "keys": "m",
+      "caption": "Resume motion"
+    },
+    {
+      "at": 160,
+      "keys": "",
+      "mouse": [
+        0,
+        94
+      ],
+      "caption": "Let's play"
+    },
+    {
+      "at": 161,
+      "keys": "",
+      "click": true,
+      "caption": "Let's play"
+    },
+    {
+      "at": 169,
+      "keys": "",
+      "mouse": [
+        -272,
+        14
+      ],
+      "caption": "Map"
+    },
+    {
+      "at": 170,
+      "keys": "",
+      "click": true,
+      "caption": "Map"
+    },
+    {
+      "at": 172,
+      "keys": "",
+      "mouse": [
+        40,
+        -138
+      ],
+      "caption": "Station"
+    },
+    {
+      "at": 173,
+      "keys": "",
+      "click": true,
+      "caption": "Station"
+    },
+    {
+      "at": 180,
+      "keys": "",
+      "mouse": [
+        -40,
+        138
+      ],
+      "caption": "Map"
+    },
+    {
+      "at": 181,
+      "keys": "",
+      "click": true,
+      "caption": "Map"
+    },
+    {
+      "at": 183,
+      "keys": "",
+      "mouse": [
+        192,
+        -138
+      ],
+      "caption": "Station"
+    },
+    {
+      "at": 184,
+      "keys": "",
+      "click": true,
+      "caption": "Station"
+    },
+    {
+      "at": 191,
+      "keys": "",
+      "mouse": [
+        -192,
+        138
+      ],
+      "caption": "Map"
+    },
+    {
+      "at": 192,
+      "keys": "",
+      "click": true,
+      "caption": "Map"
+    },
+    {
+      "at": 194,
+      "keys": "",
+      "mouse": [
+        344,
+        -138
+      ],
+      "caption": "Station"
+    },
+    {
+      "at": 195,
+      "keys": "",
+      "click": true,
+      "caption": "Station"
+    },
+    {
+      "at": 202,
+      "keys": "",
+      "mouse": [
+        -344,
+        138
+      ],
+      "caption": "Map"
+    },
+    {
+      "at": 203,
+      "keys": "",
+      "click": true,
+      "caption": "Map"
+    },
+    {
+      "at": 205,
+      "keys": "",
+      "mouse": [
+        496,
+        -138
+      ],
+      "caption": "Station"
+    },
+    {
+      "at": 206,
+      "keys": "",
+      "click": true,
+      "caption": "Station"
+    },
+    {
+      "at": 214,
+      "keys": "",
+      "mouse": [
+        36,
+        138
+      ],
+      "caption": "Quit"
+    },
+    {
+      "at": 215,
+      "keys": "",
+      "click": true,
+      "caption": "Quit"
+    },
+    {
+      "at": 218,
+      "keys": "sync\r",
+      "caption": "Save"
+    }
+  ]
+}

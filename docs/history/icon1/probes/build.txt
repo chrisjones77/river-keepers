@@ -1,0 +1,13 @@
+# Run from repository root with a permitted compiler disk; unqualified recipe.
+power 0
+login
+floppy-new
+put fd icon/wrbg-plant/probes/hello.c /hello.c --text
+run mkdir 1:/tmp/plantbuild
+run cd 1:/tmp/plantbuild
+run copy 2:/hello.c 1:/tmp/plantbuild/hello.c
+run --timeout 600 cc hello.c c=hello
+run hello
+run copy hello 2:/hello
+get fd /hello icon/wrbg-plant/build/hello
+screenshot 0 icon/wrbg-plant/build/hello.ppm
