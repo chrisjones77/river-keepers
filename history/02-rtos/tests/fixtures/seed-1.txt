@@ -1,0 +1,10 @@
+C core and host text fixtures, seed1; final result after explicit End.
+0 repair i,s,p,v,d,h: tick9 attention8 supply1 crew7 events10 verified1 alarm0
+0 defer i,e,f,d,h: tick4 attention11 supply4 crew11 events7 verified0 alarm1
+1 repair i,s,c,v,d,h: tick8 attention8 supply2 crew8 events10 verified1 alarm0
+1 defer i,e,f,d,h: tick4 attention11 supply3 crew11 events7 verified0 alarm1
+2 repair i,s,c,k,v,d,h: tick10 attention6 supply1 crew7 events11 verified1 alarm0
+2 defer i,e,f,d,h: tick4 attention11 supply3 crew11 events7 verified0 alarm1
+All above handoffs are defensible; deferrals explicitly retain unresolved work.
+Pascal equivalent actions: i=1,s=2,p=3,c=4,k=5,v=6,e=7,d=8,f=9,h=10.
+Pascal event counts differ: it records actions only, no byte-level parity claim.

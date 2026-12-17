@@ -1,0 +1,212 @@
+{
+  "workstation": true,
+  "duration": 103,
+  "events": [
+    {
+      "at": 0,
+      "keys": "sh /plant/run\r",
+      "click": false,
+      "caption": "Boot the native QNX game"
+    },
+    {
+      "at": 6.5,
+      "keys": "",
+      "mouse": [
+        0,
+        95
+      ],
+      "click": false,
+      "caption": "Move trackball"
+    },
+    {
+      "at": 9,
+      "keys": "",
+      "click": true,
+      "caption": "Enter the plant map"
+    },
+    {
+      "at": 11.5,
+      "keys": "",
+      "mouse": [
+        -115,
+        -125
+      ],
+      "click": false,
+      "caption": "Move trackball"
+    },
+    {
+      "at": 14,
+      "keys": "",
+      "click": true,
+      "caption": "Meet Quack at the pump"
+    },
+    {
+      "at": 20.5,
+      "keys": "",
+      "mouse": [
+        -1,
+        95
+      ],
+      "click": false,
+      "caption": "Move trackball"
+    },
+    {
+      "at": 23,
+      "keys": "",
+      "click": true,
+      "caption": "The Great Bolt Detective"
+    },
+    {
+      "at": 28,
+      "keys": "",
+      "click": false,
+      "caption": "Inspect bolt one",
+      "mouse": [
+        36,
+        -82
+      ]
+    },
+    {
+      "at": 31,
+      "keys": "",
+      "click": false,
+      "caption": "Inspect bolt two",
+      "mouse": [
+        80,
+        0
+      ]
+    },
+    {
+      "at": 34,
+      "keys": "",
+      "click": false,
+      "caption": "Inspect bolt three",
+      "mouse": [
+        80,
+        0
+      ]
+    },
+    {
+      "at": 34.5,
+      "keys": "",
+      "mouse": [
+        -80,
+        0
+      ],
+      "click": false,
+      "caption": "Move trackball"
+    },
+    {
+      "at": 37,
+      "keys": "",
+      "click": true,
+      "caption": "Identify the loose mount"
+    },
+    {
+      "at": 39.5,
+      "keys": "",
+      "mouse": [
+        0,
+        92
+      ],
+      "click": false,
+      "caption": "Move trackball"
+    },
+    {
+      "at": 42,
+      "keys": "",
+      "click": true,
+      "caption": "Read the learning card"
+    },
+    {
+      "at": 46,
+      "keys": "2",
+      "click": false,
+      "caption": "Back to the map"
+    },
+    {
+      "at": 46.5,
+      "keys": "",
+      "mouse": [
+        -39,
+        -105
+      ],
+      "click": false,
+      "caption": "Move trackball"
+    },
+    {
+      "at": 49,
+      "keys": "",
+      "click": true,
+      "caption": "Meet Professor Ribbit"
+    },
+    {
+      "at": 58,
+      "keys": "2",
+      "click": false,
+      "caption": "Map"
+    },
+    {
+      "at": 58.5,
+      "keys": "",
+      "mouse": [
+        76,
+        0
+      ],
+      "click": false,
+      "caption": "Move trackball"
+    },
+    {
+      "at": 61,
+      "keys": "",
+      "click": true,
+      "caption": "Meet Oxy at aeration"
+    },
+    {
+      "at": 70,
+      "keys": "2",
+      "click": false,
+      "caption": "Map"
+    },
+    {
+      "at": 70.5,
+      "keys": "",
+      "mouse": [
+        76,
+        0
+      ],
+      "click": false,
+      "caption": "Move trackball"
+    },
+    {
+      "at": 73,
+      "keys": "",
+      "click": true,
+      "caption": "Meet Postbot in the office"
+    },
+    {
+      "at": 82,
+      "keys": "1",
+      "click": false,
+      "caption": "Accessible controls and options"
+    },
+    {
+      "at": 86,
+      "keys": "l",
+      "click": false,
+      "caption": "Educational water tour"
+    },
+    {
+      "at": 94,
+      "keys": "2",
+      "click": false,
+      "caption": "Return to the map"
+    },
+    {
+      "at": 100,
+      "keys": "q",
+      "click": false,
+      "caption": "Restore the QNX console"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+stty -edit -echo
+/plant/plant
+stty +edit +echo
