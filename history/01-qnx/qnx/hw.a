@@ -1,0 +1,53 @@
+; Native QNX 2 / ICON kernel services. Arguments use Quantum C stack ABI.
+        seg 1
+<track_start>:
+        mov ax,#46
+        int 92
+        ret
+<track_stop>:
+        mov ax,#47
+        int 92
+        ret
+<track_x>:
+        mov ax,#48
+        int 92
+        ret
+<track_y>:
+        mov ax,#49
+        int 92
+        ret
+<nv_read>:
+        mov ax,#45
+        int 92
+        ret
+<speech_tid>:
+        mov ax,#5
+        int 112
+        ret
+<irq_disable>:
+        cli
+        ret
+<irq_enable>:
+        sti
+        ret
+<out_word>:
+        push bp
+        mov bp,sp
+        push dx
+        mov dx,4[bp]
+        mov ax,6[bp]
+    b   data 239
+        pop dx
+        pop bp
+        ret
+        seg 3
+        export <irq_disable>
+        export <irq_enable>
+        export <out_word>
+        export <track_start>
+        export <track_stop>
+        export <track_x>
+        export <track_y>
+        export <nv_read>
+        export <speech_tid>
+        end
